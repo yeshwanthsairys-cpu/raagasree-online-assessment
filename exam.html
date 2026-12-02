@@ -171,6 +171,59 @@ h1,h2,h3,p{margin-top:0}
 .loading{padding:35px;text-align:center;color:var(--muted);font-size:13px}
 .footer{text-align:center;padding:22px;color:#9aa4b5;font-size:10px;letter-spacing:1px}
 
+
+/* RESULT SUMMARY, REVIEW AND PRINT */
+.result-score-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}
+.result-score{background:#f6f8fc;border:1px solid #e8edf5;border-radius:13px;padding:15px;text-align:center}
+.result-score strong{display:block;color:#17294f;font-family:Manrope,sans-serif;font-size:25px;font-weight:900}
+.result-score span{display:block;color:#78849a;font-size:10px;font-weight:800;letter-spacing:1px;margin-top:5px}
+.result-grade{text-align:center;border:1px solid #ead9b8;background:#fffaf0;border-radius:13px;padding:16px;margin:0 0 22px}
+.result-grade strong{display:block;color:#8b6428;font-family:Manrope,sans-serif;font-size:20px;margin-top:5px}
+.result-actions{display:flex;justify-content:center;gap:12px;margin:22px 0}
+.result-actions button{border:0;border-radius:10px;padding:13px 22px;font-size:12px;font-weight:900}
+.print-btn{background:#17294f;color:white}.back-btn{background:#edf1f7;color:#34445f}
+.review-heading{font-family:Manrope,sans-serif;color:#17294f;font-size:20px;margin:28px 0 14px}
+.review-list{display:grid;gap:12px}
+.review-item{border:1px solid #e7ebf2;border-radius:13px;padding:16px;background:#fff;break-inside:avoid}
+.review-item.correct{border-left:4px solid #18865c}.review-item.incorrect{border-left:4px solid #d34b4b}.review-item.unanswered{border-left:4px solid #aab3c2}
+.review-q{font-weight:800;color:#17294f;line-height:1.55;margin-bottom:10px}
+.review-meta{font-size:11px;color:#7c879b;margin-bottom:9px}
+.review-answer{font-size:12px;line-height:1.6;margin:4px 0;color:#46536a}
+.review-answer b{color:#17294f}
+.review-option{padding:7px 10px;border-radius:7px;background:#f7f8fb;margin:5px 0;font-size:12px;color:#526078}
+.review-option.is-correct{background:#e7f5ed;color:#176b49;font-weight:800}
+.review-option.is-selected-wrong{background:#fff0f0;color:#ad3838;font-weight:800}
+.save-indicator{font-size:10px;color:#78849a;margin-top:9px;text-align:center;min-height:14px}
+.exam-card .submitted-note{font-size:11px;color:#18865c;font-weight:800;margin:0 0 12px}
+@media(max-width:760px){.result-score-grid{grid-template-columns:repeat(2,1fr)}.result-actions{flex-direction:column}.result-actions button{width:100%}}
+@media print{
+  @page{size:A4;margin:13mm}
+  body{background:#fff!important;color:#17233d!important;font-size:10pt}
+  .school-header,.footer,#dashboardScreen,#examScreen,.completion-banner,.completion-footer,.result-actions,.review-heading{display:none!important}
+  .main{max-width:none!important;padding:0!important;margin:0!important}
+  #resultScreen{display:block!important}
+  .completion-page{max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+  .completion-content{padding:0!important}
+  .completion-school{padding-bottom:10px!important;margin-bottom:12px!important}
+  .completion-school-name{font-size:20pt!important}
+  .completion-school-location{font-size:8pt!important}
+  .completion-school-tagline{font-size:8pt!important}
+  .completion-details{grid-template-columns:repeat(3,1fr)!important;gap:7px!important;margin-bottom:12px!important}
+  .detail-box{padding:9px!important;border-radius:6px!important}
+  .detail-label{font-size:7pt!important}.detail-value{font-size:9pt!important}
+  .result-score-grid{grid-template-columns:repeat(4,1fr)!important;gap:7px!important;margin:12px 0!important}
+  .result-score{padding:9px!important;border-radius:6px!important}.result-score strong{font-size:17pt!important}.result-score span{font-size:7pt!important}
+  .result-grade{padding:8px!important;margin:0 0 12px!important}.result-grade strong{font-size:13pt!important}
+  .review-list{gap:7px!important}.review-item{padding:9px!important;border-radius:6px!important}
+  .review-q{font-size:9pt!important;margin-bottom:5px!important}.review-meta,.review-answer,.review-option{font-size:8pt!important}
+  .correspondent-panel{background:#fff!important;border:0!important;border-radius:0!important;padding:0!important;margin:14px 0 0!important;justify-content:flex-end!important;gap:9px!important;break-inside:avoid}
+  .correspondent-photo{width:66px!important;height:78px!important;border:1px solid #ddd!important;border-radius:4px!important;box-shadow:none!important}
+  .correspondent-label,.correspondent-role{display:none!important}
+  .correspondent-name{font-size:10pt!important;margin:0!important;text-align:right!important}
+  .correspondent-panel>div{text-align:right!important}
+  .review-item{break-inside:avoid}
+}
+
 @media(max-width:760px){
   .header-inner{padding:21px 18px}
   .brand-row{gap:13px}
@@ -312,6 +365,7 @@ h1,h2,h3,p{margin-top:0}
         <div class="legend-item"><span class="legend-dot grey"></span> Not answered</div>
       </div>
       <button class="submit-exam-btn" id="submitBtn" onclick="confirmSubmit()">SUBMIT EXAMINATION</button>
+      <div class="save-indicator" id="saveIndicator" aria-live="polite">Answers are saved automatically.</div>
     </aside>
   </div>
 </section>
@@ -340,6 +394,20 @@ h1,h2,h3,p{margin-top:0}
         <div class="detail-box"><div class="detail-label">SUBMISSION TIME</div><div class="detail-value" id="resultTime">—</div></div>
         <div class="detail-box"><div class="detail-label">QUESTIONS ANSWERED</div><div class="detail-value" id="resultAttempted">—</div></div>
       </div>
+
+      <div class="result-score-grid">
+        <div class="result-score"><strong id="scoreMarks">—</strong><span>MARKS OBTAINED</span></div>
+        <div class="result-score"><strong id="scorePercentage">—</strong><span>PERCENTAGE</span></div>
+        <div class="result-score"><strong id="scoreCorrect">—</strong><span>CORRECT</span></div>
+        <div class="result-score"><strong id="scoreWrong">—</strong><span>WRONG</span></div>
+      </div>
+      <div class="result-grade"><span class="detail-label">PERFORMANCE GRADE</span><strong id="resultGrade">—</strong><div class="review-meta" id="resultUnanswered"></div></div>
+      <div class="result-actions">
+        <button class="print-btn" onclick="window.print()">PRINT RESULT</button>
+        <button class="back-btn" onclick="logout()">LOG OUT</button>
+      </div>
+      <h2 class="review-heading">Answer Review</h2>
+      <div class="review-list" id="answerReview"></div>
 
       <div class="correspondent-panel">
         <img class="correspondent-photo"
@@ -390,6 +458,12 @@ let expectedEndTime = 0;
 let serverOffset = 0;
 let timerInterval = null;
 let submitting = false;
+let draftTimer = null;
+let draftSaving = false;
+let draftSaveQueued = false;
+let resultData = null;
+let submittedExamIds = new Set();
+function localDraftKey(examId, attempt) { return "RAAGASREE_LOCAL_DRAFT_" + String(student?.hallTicketNumber || "") + "_" + String(examId || "") + "_" + String(attempt || ""); }
 
 function $(id) {
   return document.getElementById(id);
@@ -536,6 +610,8 @@ async function loadAssessments() {
       const name = exam.examName || exam.name || "Assessment";
       const duration = exam.duration || exam.durationMinutes || 0;
       const total = exam.totalQuestions || exam.questionCount || "—";
+      const submitted = exam.submitted === true || exam.isSubmitted === true || String(exam.status || "").toLowerCase() === "submitted";
+      if (submitted) submittedExamIds.add(id);
 
       return `
         <article class="exam-card">
@@ -548,11 +624,12 @@ async function loadAssessments() {
               <div>Duration<strong>${escapeHTML(duration)} min</strong></div>
               <div>Questions<strong>${escapeHTML(total)}</strong></div>
             </div>
+            ${submitted ? '<div class="submitted-note">✓ SUBMITTED · RESULT AVAILABLE</div>' : ''}
             <button class="primary-btn"
               ${id ? "" : "disabled"}
               data-exam-id="${escapeHTML(id)}"
-              onclick="startExam(this.dataset.examId)">
-              ${id ? "START EXAMINATION →" : "EXAM ID UNAVAILABLE"}
+              onclick="${submitted ? 'viewResult(this.dataset.examId)' : 'startExam(this.dataset.examId)'}">
+              ${!id ? "EXAM ID UNAVAILABLE" : (submitted ? "VIEW RESULT →" : "START / RESUME EXAMINATION →")}
             </button>
           </div>
         </article>`;
@@ -593,10 +670,15 @@ async function startExam(examId) {
     }
 
     questions = exam.questions || [];
-    answers = {};
+    answers = exam.savedAnswers && typeof exam.savedAnswers === "object" ? {...exam.savedAnswers} : {};
     currentIndex = 0;
     attemptId = exam.attemptId || "";
     submitting = false;
+    resultData = null;
+    try {
+      const local = JSON.parse(localStorage.getItem(localDraftKey(currentExamId, attemptId)) || "null");
+      if (local && local.attemptId === attemptId && local.answers) answers = {...local.answers, ...answers};
+    } catch (e) {}
 
     if (!attemptId) {
       throw new Error("Attempt ID was not received. Please contact the administrator.");
@@ -621,6 +703,7 @@ async function startExam(examId) {
     renderQuestion();
     renderPalette();
     startTimer();
+    updateSaveIndicator("Answers restored. Auto-save is on.");
 
   } catch (error) {
     alert(error.message);
@@ -685,7 +768,81 @@ function selectAnswer(letter) {
   if (!q) return;
 
   answers[q.questionId] = letter;
+  saveLocalDraft();
+  scheduleDraftSave();
   renderQuestion();
+}
+
+function saveLocalDraft() {
+  if (!currentExamId || !attemptId) return;
+  try {
+    localStorage.setItem(localDraftKey(currentExamId, attemptId), JSON.stringify({
+      attemptId, answers, updatedAt: new Date().toISOString()
+    }));
+  } catch (error) {
+    console.warn("Local draft could not be saved", error);
+  }
+}
+
+function updateSaveIndicator(message) {
+  const el = $("saveIndicator");
+  if (el) el.textContent = message;
+}
+
+function scheduleDraftSave() {
+  if (!attemptId || submitting) return;
+  clearTimeout(draftTimer);
+  updateSaveIndicator("Saving answers…");
+  draftTimer = setTimeout(saveDraftToServer, 650);
+}
+
+async function saveDraftToServer() {
+  if (!attemptId || !currentExamId || submitting) return;
+  if (draftSaving) { draftSaveQueued = true; return; }
+  draftSaving = true;
+  draftSaveQueued = false;
+  try {
+    const response = await api("saveDraft", {
+      examId: currentExamId, attemptId, answers
+    });
+    const payload = response.data || response;
+    updateSaveIndicator("All answers saved · " + new Date(payload.savedAt || Date.now()).toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"}));
+  } catch (error) {
+    console.warn("Server draft save pending:", error.message);
+    updateSaveIndicator("Saved on this device · waiting to sync");
+  } finally {
+    draftSaving = false;
+    if (draftSaveQueued && !submitting) saveDraftToServer();
+  }
+}
+
+async function flushDraftSave() {
+  clearTimeout(draftTimer);
+  saveLocalDraft();
+  if (draftSaving) {
+    await new Promise(resolve => {
+      const wait = setInterval(() => {
+        if (!draftSaving) { clearInterval(wait); resolve(); }
+      }, 100);
+      setTimeout(() => { clearInterval(wait); resolve(); }, 2500);
+    });
+  }
+  if (navigator.onLine) {
+    try { await api("saveDraft", {examId:currentExamId, attemptId, answers}); }
+    catch (e) { console.warn("Final draft sync failed", e.message); }
+  }
+}
+
+async function viewResult(examId) {
+  try {
+    const response = await api("getStudentResult", {examId});
+    const result = (response.data && response.data.result) || response.result || response.data || response;
+    currentExamId = examId;
+    currentExam = {examName:result.examName || "Assessment"};
+    showCompletion(result);
+  } catch (error) {
+    alert("Unable to load result: " + error.message);
+  }
 }
 
 function nextQuestion() {
@@ -790,6 +947,7 @@ async function submitExam(autoSubmit) {
   $("submitBtn").textContent = "SUBMITTING...";
 
   try {
+    await flushDraftSave();
     const payload = {
       examId: examIdToSubmit,
       attemptId: attemptId,
@@ -803,8 +961,10 @@ async function submitExam(autoSubmit) {
     });
 
     const data = await api("submitExam", payload);
-
-    showCompletion(data.data || data);
+    const responseBody = data.data || data;
+    const submittedResult = responseBody.result || responseBody;
+    try { localStorage.removeItem(localDraftKey(currentExamId, attemptId)); } catch (e) {}
+    showCompletion(submittedResult);
 
   } catch (error) {
     console.error("Exam Submission Error:", error);
@@ -821,21 +981,69 @@ async function submitExam(autoSubmit) {
 }
 
 function showCompletion(result) {
-  const name = student.studentName || student.name || "Student";
+  resultData = result || {};
+  const name = resultData.studentName || student.studentName || student.name || "Student";
+  const totalQuestions = Number(resultData.totalQuestions ?? questions.length) || 0;
+  const attempted = Number(resultData.attempted ?? Object.keys(answers).length) || 0;
+  const correct = Number(resultData.correct) || 0;
+  const incorrect = Number(resultData.incorrect) || 0;
+  const unanswered = Number(resultData.unanswered ?? Math.max(0, totalQuestions - attempted)) || 0;
+  const totalMarks = Number(resultData.totalMarks) || 0;
+  const marksObtained = Number(resultData.marksObtained) || 0;
+  const percentage = Number(resultData.percentage) || 0;
+  const grade = resultData.grade || gradeFromPercentage(percentage);
 
   $("resultStudent").textContent = name;
-  $("resultHallTicket").textContent = student.hallTicketNumber || "—";
-  $("resultClass").textContent = (student.className || "—") + " - " + (student.section || "—");
-  $("resultExam").textContent = currentExam.examName || "Examination";
+  $("resultHallTicket").textContent = resultData.hallTicketNumber || student.hallTicketNumber || "—";
+  $("resultClass").textContent = (resultData.className || student.className || "—") + " - " + (resultData.section || student.section || "—");
+  $("resultExam").textContent = resultData.examName || (currentExam && currentExam.examName) || "Examination";
+  $("resultTime").textContent = resultData.completedAt ? new Date(resultData.completedAt).toLocaleString("en-IN", {dateStyle:"medium",timeStyle:"short"}) : new Date().toLocaleString("en-IN", {dateStyle:"medium",timeStyle:"short"});
+  $("resultAttempted").textContent = attempted + " / " + totalQuestions;
+  $("scoreMarks").textContent = marksObtained + " / " + totalMarks;
+  $("scorePercentage").textContent = percentage.toFixed(2).replace(/\.00$/, "") + "%";
+  $("scoreCorrect").textContent = String(correct);
+  $("scoreWrong").textContent = String(incorrect);
+  $("resultGrade").textContent = grade;
+  $("resultUnanswered").textContent = unanswered + " unanswered question(s)";
 
-  $("resultTime").textContent = new Date().toLocaleString("en-IN", {
-    dateStyle:"medium",
-    timeStyle:"short"
-  });
+  const review = Array.isArray(resultData.answerReview) ? resultData.answerReview : [];
+  $("answerReview").innerHTML = review.length ? review.map((item,index) => {
+    const selected = String(item.selectedAnswer || "").toUpperCase();
+    const correctAnswer = String(item.correctAnswer || "").toUpperCase();
+    const state = !selected ? "unanswered" : (item.isCorrect || selected === correctAnswer ? "correct" : "incorrect");
+    const options = ["A","B","C","D"].map(letter => {
+      const txt = item["option"+letter] || "";
+      const img = getDisplayImageUrl(item["option"+letter+"ImageUrl"]);
+      const cls = letter === correctAnswer ? "is-correct" : (letter === selected && selected !== correctAnswer ? "is-selected-wrong" : "");
+      return `<div class="review-option ${cls}"><b>${letter}.</b> ${escapeHTML(txt)} ${img ? `<img src="${escapeHTML(img)}" alt="" style="max-width:110px;max-height:60px;vertical-align:middle;object-fit:contain">` : ""}</div>`;
+    }).join("");
+    const qimg = getDisplayImageUrl(item.questionImageUrl);
+    return `<article class="review-item ${state}">
+      <div class="review-meta">QUESTION ${index+1} · ${escapeHTML(item.subjectName || "") } · ${state.toUpperCase()}</div>
+      <div class="review-q">${escapeHTML(item.question || "")}</div>
+      ${qimg ? `<img src="${escapeHTML(qimg)}" alt="Question image" style="max-width:100%;max-height:180px;object-fit:contain;display:block;margin:8px auto">` : ""}
+      ${item.diagramSvg || ""}
+      ${options}
+      <div class="review-answer"><b>Your answer:</b> ${selected || "Not answered"}</div>
+      <div class="review-answer"><b>Correct answer:</b> ${correctAnswer || "—"}</div>
+      <div class="review-answer"><b>Marks:</b> ${Number(item.marksAwarded)||0} / ${Number(item.marks)||0}</div>
+    </article>`;
+  }).join("") : '<div class="status-message">Answer review is not available for this result.</div>';
 
-  $("resultAttempted").textContent = Object.keys(answers).length + " / " + questions.length;
-
+  const bannerTitle = document.querySelector("#resultScreen .completion-banner h1");
+  const bannerText = document.querySelector("#resultScreen .completion-banner p");
+  if (bannerTitle) bannerTitle.textContent = "Assessment Result";
+  if (bannerText) bannerText.textContent = "Your result and answer review are shown below.";
   showScreen("resultScreen");
+}
+
+function gradeFromPercentage(value) {
+  if (value >= 90) return "Excellent";
+  if (value >= 80) return "Very Good";
+  if (value >= 70) return "Good";
+  if (value >= 60) return "Satisfactory";
+  if (value >= 40) return "Average";
+  return "Needs Improvement";
 }
 
 async function logout() {
@@ -851,6 +1059,13 @@ async function logout() {
   localStorage.removeItem(STUDENT_KEY);
   window.location.href = "index.html";
 }
+
+window.addEventListener("beforeunload", () => {
+  if (attemptId && !submitting) saveLocalDraft();
+});
+window.addEventListener("online", () => {
+  if (attemptId && !submitting) saveDraftToServer();
+});
 
 function init() {
   if (!getStudentData()) return;
