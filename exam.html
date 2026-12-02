@@ -550,7 +550,8 @@ async function loadAssessments() {
             </div>
             <button class="primary-btn"
               ${id ? "" : "disabled"}
-              onclick="startExam(${JSON.stringify(id)})">
+              data-exam-id="${escapeHTML(id)}"
+              onclick="startExam(this.dataset.examId)">
               ${id ? "START EXAMINATION →" : "EXAM ID UNAVAILABLE"}
             </button>
           </div>
