@@ -905,7 +905,7 @@ h1,h2,h3,p{margin-top:0}
         <div class="legend-item"><span class="legend-dot grey"></span> Not answered</div>
       </div>
       <button class="submit-exam-btn" id="submitBtn" onclick="confirmSubmit()">SUBMIT EXAMINATION</button>
-      <div class="save-indicator" id="saveIndicator" aria-live="polite">Answers are saved automatically.</div>
+      <div class="save-indicator" id="saveIndicator" aria-live="polite">Select an answer, then press SAVE & NEXT to save it.</div>
     </aside>
   </div>
 </section>
@@ -1008,10 +1008,7 @@ let expectedEndTime = 0;
 let serverOffset = 0;
 let timerInterval = null;
 let submitting = false;
-let draftTimer = null;
-let draftSaving = false;
-let draftSaveQueued = false;
-let lastServerDraftSnapshot = "";
+let navigationSaving = false;
 let resultData = null;
 let submittedExamIds = new Set();
 function localDraftKey(examId, attempt) { return "RAAGASREE_LOCAL_DRAFT_" + String(student?.hallTicketNumber || "") + "_" + String(examId || "") + "_" + String(attempt || ""); }
@@ -1222,7 +1219,6 @@ async function startExam(examId) {
 
     questions = exam.questions || [];
     answers = exam.savedAnswers && typeof exam.savedAnswers === "object" ? {...exam.savedAnswers} : {};
-    lastServerDraftSnapshot = "";
     currentIndex = 0;
     attemptId = exam.attemptId || "";
     submitting = false;
@@ -1255,7 +1251,7 @@ async function startExam(examId) {
     renderQuestion();
     renderPalette();
     startTimer();
-    updateSaveIndicator("Answers restored. Auto-save is on.");
+    updateSaveIndicator("Your saved answers have been restored. Select an answer, then press SAVE & NEXT.");
 
   } catch (error) {
     alert(error.message);
@@ -1310,18 +1306,18 @@ function renderQuestion() {
   }).join("");
 
   $("prevBtn").disabled = currentIndex === 0;
-  $("nextBtn").textContent = currentIndex === questions.length-1 ? "Review Answers →" : "Next →";
+  $("nextBtn").textContent = currentIndex === questions.length-1 ? "SAVE & REVIEW ✓" : "SAVE & NEXT →";
 
   renderPalette();
 }
 
 function selectAnswer(letter) {
   const q = questions[currentIndex];
-  if (!q) return;
+  if (!q || navigationSaving || submitting) return;
 
   answers[q.questionId] = letter;
   saveLocalDraft();
-  scheduleDraftSave();
+  updateSaveIndicator("Answer selected. Press SAVE & NEXT to save it to the school server.");
   renderQuestion();
 }
 
@@ -1341,55 +1337,56 @@ function updateSaveIndicator(message) {
   if (el) el.textContent = message;
 }
 
-function scheduleDraftSave() {
-  if (!attemptId || submitting) return;
-  clearTimeout(draftTimer);
-  updateSaveIndicator("Answer saved on this device · syncing…");
-  draftTimer = setTimeout(saveDraftToServer, 300);
-}
+async function saveCurrentAnswerAndNavigate(targetIndex) {
+  if (navigationSaving || submitting) return;
+  const q = questions[currentIndex];
+  if (!q) return;
+  const selected = String(answers[q.questionId] || "").toUpperCase();
 
-async function saveDraftToServer(force) {
-  if (!attemptId || !currentExamId || submitting) return true;
-  clearTimeout(draftTimer);
-  const snapshot = JSON.stringify(answers);
-  if (!force && snapshot === lastServerDraftSnapshot && !draftSaving) {
-    updateSaveIndicator("All answers saved ✓");
-    return true;
+  // An unanswered question may be skipped, but no answer is claimed as saved.
+  if (!selected) {
+    updateSaveIndicator("No answer selected. Moving on without saving this question.");
+    moveToQuestion(targetIndex);
+    return;
   }
-  if (draftSaving) {
-    draftSaveQueued = true;
-    await new Promise(resolve => {
-      const waitForCurrentSave = () => draftSaving ? setTimeout(waitForCurrentSave, 50) : resolve();
-      waitForCurrentSave();
-    });
-    return saveDraftToServer(true);
-  }
-  draftSaving = true;
-  let success = true;
+
+  navigationSaving = true;
+  const nextButton = $("nextBtn");
+  const previousButton = $("prevBtn");
+  const originalNextText = nextButton.textContent;
+  nextButton.disabled = true;
+  previousButton.disabled = true;
+  nextButton.textContent = "SAVING…";
+  updateSaveIndicator("Saving your answer to the school server…");
   try {
-    const response = await api("saveDraft", {
-      examId: currentExamId, attemptId, answers: JSON.parse(snapshot)
+    const response = await api("saveAnswer", {
+      examId: currentExamId,
+      attemptId: attemptId,
+      questionId: q.questionId,
+      answer: selected
     });
     const payload = response.data || response;
-    lastServerDraftSnapshot = snapshot;
-    updateSaveIndicator("All answers saved ✓ · " + new Date(payload.savedAt || Date.now()).toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"}));
+    saveLocalDraft();
+    const savedTime = new Date(payload.savedAt || Date.now()).toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"});
+    updateSaveIndicator("Saved ✓ at " + savedTime);
+    if (targetIndex !== null && targetIndex !== undefined) moveToQuestion(targetIndex);
+    else updateSaveIndicator("Last answer saved ✓ Review your answers and submit the assessment.");
   } catch (error) {
-    success = false;
-    console.warn("Server draft save pending:", error.message);
-    updateSaveIndicator("Saved on this device · server sync pending");
+    updateSaveIndicator("Save failed. Your answer remains on this device. Please try SAVE & NEXT again.");
+    alert("Your answer could not be saved to the school server. You are still on this question. Please check your internet connection and try again.\n\n" + error.message);
   } finally {
-    draftSaving = false;
-    draftSaveQueued = false;
+    navigationSaving = false;
+    nextButton.disabled = false;
+    previousButton.disabled = currentIndex === 0;
+    nextButton.textContent = originalNextText;
+    renderQuestion();
   }
-  return success;
 }
 
-async function flushDraftSave() {
-  clearTimeout(draftTimer);
-  saveLocalDraft();
-  // A final save request is not required here: submitExam carries the latest answers
-  // and the backend merges them with the already persisted draft before grading.
-  return true;
+function moveToQuestion(index) {
+  if (index < 0 || index >= questions.length) return;
+  currentIndex = index;
+  renderQuestion();
 }
 
 async function viewResult(examId) {
@@ -1404,27 +1401,17 @@ async function viewResult(examId) {
   }
 }
 
-async function nextQuestion() {
-  if (submitting) return;
-  const button = $("nextBtn");
-  const originalText = button ? button.textContent : "Next →";
-  if (button) { button.disabled = true; button.textContent = "Saving…"; }
-  try {
-    // Save the current selection before moving on. The device copy is immediate;
-    // the server confirms the answer before navigation proceeds.
-    saveLocalDraft();
-    await saveDraftToServer(true);
-    if (currentIndex < questions.length-1) currentIndex++;
-    renderQuestion();
-  } finally {
-    if (button) { button.disabled = false; button.textContent = originalText; }
+function nextQuestion() {
+  if (currentIndex < questions.length - 1) {
+    saveCurrentAnswerAndNavigate(currentIndex + 1);
+  } else {
+    saveCurrentAnswerAndNavigate(null);
   }
 }
 
 function previousQuestion() {
   if (currentIndex > 0) {
-    currentIndex--;
-    renderQuestion();
+    saveCurrentAnswerAndNavigate(currentIndex - 1);
   }
 }
 
@@ -1440,12 +1427,9 @@ function renderPalette() {
   }).join("");
 }
 
-async function goToQuestion(index) {
-  if (index < 0 || index >= questions.length || submitting) return;
-  saveLocalDraft();
-  await saveDraftToServer(true);
-  currentIndex = index;
-  renderQuestion();
+function goToQuestion(index) {
+  if (index < 0 || index >= questions.length || index === currentIndex) return;
+  saveCurrentAnswerAndNavigate(index);
 }
 
 function startTimer() {
@@ -1516,7 +1500,8 @@ async function submitExam(autoSubmit) {
   $("submitBtn").textContent = "SUBMITTING...";
 
   try {
-    await flushDraftSave();
+    // The latest answer map is sent with submission; do not make a duplicate full-draft save call.
+    saveLocalDraft();
     const payload = {
       examId: examIdToSubmit,
       attemptId: attemptId,
