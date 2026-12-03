@@ -359,6 +359,149 @@ h1,h2,h3,p{margin-top:0}
  .correspondent-panel>div{text-align:right!important}
 }
 
+
+/* FINAL VISUAL CORRECTIONS — restore the stronger school identity */
+.completion-content{padding:34px 38px 30px!important}
+.completion-school{
+  padding:22px 16px 25px!important;
+  margin:0 0 24px!important;
+  border-bottom:3px solid #d6a64b!important;
+  background:linear-gradient(180deg,#f8faff 0%,#ffffff 100%)!important;
+  position:relative;
+}
+.completion-school-name{
+  color:#101f3d!important;
+  font-size:clamp(25px,4vw,34px)!important;
+  font-weight:950!important;
+  letter-spacing:1.2px!important;
+  line-height:1.2!important;
+  text-shadow:0 1px 0 #fff!important;
+}
+.completion-school-location{
+  color:#405477!important;font-size:12px!important;
+  font-weight:800!important;letter-spacing:4px!important;margin-top:8px!important
+}
+.completion-school-tagline{
+  color:#a9792e!important;font-size:11px!important;
+  letter-spacing:2.2px!important;margin-top:11px!important
+}
+.result-score-grid{margin:24px 0 17px!important}
+.result-score{
+  background:linear-gradient(180deg,#f5f8fd,#fff)!important;
+  border:1px solid #dce4f0!important;border-top:3px solid #d6a64b!important;
+  border-radius:10px!important;padding:17px 12px!important;
+  box-shadow:0 5px 15px rgba(16,31,61,.045)!important
+}
+.result-grade{
+  background:#f7f9fc!important;border:1px solid #dce3ee!important;
+  border-left:4px solid #d6a64b!important;border-radius:8px!important;
+  padding:16px 20px!important;text-align:left!important
+}
+.result-grade strong{color:#101f3d!important;font-size:25px!important}
+.result-actions{margin:23px 0 20px!important}
+.result-actions .print-btn{
+  background:linear-gradient(110deg,#101f3d,#294b80)!important;
+  color:#fff!important;border:1px solid #101f3d!important;
+  box-shadow:0 5px 12px rgba(16,31,61,.16)!important
+}
+.result-actions .back-btn{
+  background:linear-gradient(110deg,#172f5b,#315da0)!important;
+  color:#fff!important;border:1px solid #172f5b!important;
+  box-shadow:0 5px 12px rgba(16,31,61,.16)!important
+}
+.result-actions button{border-radius:8px!important;padding:13px 25px!important}
+.correspondent-panel{
+  background:linear-gradient(115deg,#101f3d 0%,#1d3764 100%)!important;
+  border:1px solid #d6a64b!important;border-left:5px solid #d6a64b!important;
+  border-radius:12px!important;padding:20px 25px!important;
+  min-height:178px!important;gap:23px!important;margin:26px 0 17px!important;
+  justify-content:flex-end!important;
+  box-shadow:0 8px 22px rgba(16,31,61,.14)!important
+}
+.correspondent-photo{
+  width:124px!important;height:148px!important;object-fit:cover!important;
+  object-position:center top!important;border:4px solid #fff!important;
+  border-radius:7px!important;box-shadow:0 0 0 2px #d6a64b,0 7px 18px rgba(0,0,0,.22)!important
+}
+.correspondent-label{
+  color:#f0c979!important;font-size:10px!important;
+  font-weight:900!important;letter-spacing:2.4px!important;margin-bottom:10px!important
+}
+.correspondent-name{
+  color:#fff!important;font-size:22px!important;font-weight:900!important;
+  letter-spacing:.2px!important;margin-bottom:7px!important
+}
+.correspondent-role{color:#e0e8f5!important;font-size:12px!important;line-height:1.7!important}
+.completion-footer{border-top:1px solid #e2e7ef!important;padding-top:15px!important}
+.completion-footer p{font-size:11px!important;color:#78869d!important;margin:0!important}
+@media(max-width:760px){
+ .completion-content{padding:23px 18px 22px!important}
+ .completion-school-name{font-size:24px!important}
+ .correspondent-panel{justify-content:center!important;min-height:0!important}
+}
+@media(max-width:430px){
+ .completion-content{padding:19px 13px!important}
+ .correspondent-panel{padding:14px!important;gap:14px!important}
+ .correspondent-photo{width:100px!important;height:122px!important}
+ .correspondent-name{font-size:17px!important}
+ .correspondent-role{font-size:10px!important}
+}
+@media print{
+ .completion-content{padding:0!important}
+ .print-report-title{
+   display:block!important;text-align:center!important;
+   border-bottom:3px solid #d6a64b!important;
+   padding:0 0 14px!important;margin:0 0 17px!important
+ }
+ .print-report-school{
+   color:#101f3d!important;font-family:Manrope,sans-serif!important;
+   font-size:24pt!important;font-weight:950!important;
+   letter-spacing:1px!important;line-height:1.15!important
+ }
+ .print-report-location{
+   color:#405477!important;font-size:9pt!important;
+   font-weight:800!important;letter-spacing:4px!important;margin-top:5px!important
+ }
+ .print-report-tagline{
+   color:#a9792e!important;font-size:8pt!important;
+   font-weight:900!important;letter-spacing:2px!important;margin-top:8px!important
+ }
+ .print-report-type{
+   display:inline-block!important;margin-top:11px!important;
+   padding:6px 16px!important;background:#101f3d!important;
+   color:#fff!important;border:1px solid #d6a64b!important;
+   font-size:8pt!important;font-weight:900!important;letter-spacing:1.4px!important
+ }
+ .completion-school{display:none!important}
+ .correspondent-panel{
+   display:flex!important;min-height:0!important;
+   background:linear-gradient(115deg,#101f3d 0%,#1d3764 100%)!important;
+   border:1px solid #d6a64b!important;border-left:4px solid #d6a64b!important;
+   border-radius:5px!important;padding:12px 16px!important;
+   margin:16px 0 0!important;gap:15px!important;
+   justify-content:flex-end!important;break-inside:avoid!important;
+   -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important
+ }
+ .correspondent-photo{
+   display:block!important;width:94px!important;height:112px!important;
+   border:3px solid #fff!important;border-radius:4px!important;
+   box-shadow:0 0 0 1px #d6a64b!important
+ }
+ .correspondent-label{
+   display:block!important;color:#f0c979!important;
+   font-size:8pt!important;letter-spacing:1.8px!important;margin-bottom:6px!important
+ }
+ .correspondent-name{
+   display:block!important;color:#fff!important;font-size:13pt!important;
+   text-align:right!important;margin:0 0 4px!important
+ }
+ .correspondent-role{
+   display:block!important;color:#e0e8f5!important;
+   font-size:8pt!important;line-height:1.5!important;text-align:right!important
+ }
+ .correspondent-panel>div{text-align:right!important}
+}
+
 </style>
 </head>
 
