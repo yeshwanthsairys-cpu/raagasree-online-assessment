@@ -1011,6 +1011,7 @@ let submitting = false;
 let draftTimer = null;
 let draftSaving = false;
 let draftSaveQueued = false;
+let lastServerDraftSnapshot = "";
 let resultData = null;
 let submittedExamIds = new Set();
 function localDraftKey(examId, attempt) { return "RAAGASREE_LOCAL_DRAFT_" + String(student?.hallTicketNumber || "") + "_" + String(examId || "") + "_" + String(attempt || ""); }
@@ -1221,6 +1222,7 @@ async function startExam(examId) {
 
     questions = exam.questions || [];
     answers = exam.savedAnswers && typeof exam.savedAnswers === "object" ? {...exam.savedAnswers} : {};
+    lastServerDraftSnapshot = "";
     currentIndex = 0;
     attemptId = exam.attemptId || "";
     submitting = false;
@@ -1342,45 +1344,52 @@ function updateSaveIndicator(message) {
 function scheduleDraftSave() {
   if (!attemptId || submitting) return;
   clearTimeout(draftTimer);
-  updateSaveIndicator("Saving answers…");
-  draftTimer = setTimeout(saveDraftToServer, 650);
+  updateSaveIndicator("Answer saved on this device · syncing…");
+  draftTimer = setTimeout(saveDraftToServer, 300);
 }
 
-async function saveDraftToServer() {
-  if (!attemptId || !currentExamId || submitting) return;
-  if (draftSaving) { draftSaveQueued = true; return; }
+async function saveDraftToServer(force) {
+  if (!attemptId || !currentExamId || submitting) return true;
+  clearTimeout(draftTimer);
+  const snapshot = JSON.stringify(answers);
+  if (!force && snapshot === lastServerDraftSnapshot && !draftSaving) {
+    updateSaveIndicator("All answers saved ✓");
+    return true;
+  }
+  if (draftSaving) {
+    draftSaveQueued = true;
+    await new Promise(resolve => {
+      const waitForCurrentSave = () => draftSaving ? setTimeout(waitForCurrentSave, 50) : resolve();
+      waitForCurrentSave();
+    });
+    return saveDraftToServer(true);
+  }
   draftSaving = true;
-  draftSaveQueued = false;
+  let success = true;
   try {
     const response = await api("saveDraft", {
-      examId: currentExamId, attemptId, answers
+      examId: currentExamId, attemptId, answers: JSON.parse(snapshot)
     });
     const payload = response.data || response;
-    updateSaveIndicator("All answers saved · " + new Date(payload.savedAt || Date.now()).toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"}));
+    lastServerDraftSnapshot = snapshot;
+    updateSaveIndicator("All answers saved ✓ · " + new Date(payload.savedAt || Date.now()).toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"}));
   } catch (error) {
+    success = false;
     console.warn("Server draft save pending:", error.message);
-    updateSaveIndicator("Saved on this device · waiting to sync");
+    updateSaveIndicator("Saved on this device · server sync pending");
   } finally {
     draftSaving = false;
-    if (draftSaveQueued && !submitting) saveDraftToServer();
+    draftSaveQueued = false;
   }
+  return success;
 }
 
 async function flushDraftSave() {
   clearTimeout(draftTimer);
   saveLocalDraft();
-  if (draftSaving) {
-    await new Promise(resolve => {
-      const wait = setInterval(() => {
-        if (!draftSaving) { clearInterval(wait); resolve(); }
-      }, 100);
-      setTimeout(() => { clearInterval(wait); resolve(); }, 2500);
-    });
-  }
-  if (navigator.onLine) {
-    try { await api("saveDraft", {examId:currentExamId, attemptId, answers}); }
-    catch (e) { console.warn("Final draft sync failed", e.message); }
-  }
+  // A final save request is not required here: submitExam carries the latest answers
+  // and the backend merges them with the already persisted draft before grading.
+  return true;
 }
 
 async function viewResult(examId) {
@@ -1395,12 +1404,20 @@ async function viewResult(examId) {
   }
 }
 
-function nextQuestion() {
-  if (currentIndex < questions.length-1) {
-    currentIndex++;
+async function nextQuestion() {
+  if (submitting) return;
+  const button = $("nextBtn");
+  const originalText = button ? button.textContent : "Next →";
+  if (button) { button.disabled = true; button.textContent = "Saving…"; }
+  try {
+    // Save the current selection before moving on. The device copy is immediate;
+    // the server confirms the answer before navigation proceeds.
+    saveLocalDraft();
+    await saveDraftToServer(true);
+    if (currentIndex < questions.length-1) currentIndex++;
     renderQuestion();
-  } else {
-    renderPalette();
+  } finally {
+    if (button) { button.disabled = false; button.textContent = originalText; }
   }
 }
 
@@ -1423,8 +1440,10 @@ function renderPalette() {
   }).join("");
 }
 
-function goToQuestion(index) {
-  if (index < 0 || index >= questions.length) return;
+async function goToQuestion(index) {
+  if (index < 0 || index >= questions.length || submitting) return;
+  saveLocalDraft();
+  await saveDraftToServer(true);
   currentIndex = index;
   renderQuestion();
 }
@@ -1492,15 +1511,12 @@ async function submitExam(autoSubmit) {
 
   submitting = true;
   clearInterval(timerInterval);
-  clearTimeout(draftTimer);
-  saveLocalDraft();
 
-  const submitButton = $("submitBtn");
-  submitButton.disabled = true;
-  submitButton.textContent = "SUBMITTING YOUR ANSWERS…";
-  updateSaveIndicator("Submitting securely… please keep this page open");
+  $("submitBtn").disabled = true;
+  $("submitBtn").textContent = "SUBMITTING...";
 
   try {
+    await flushDraftSave();
     const payload = {
       examId: examIdToSubmit,
       attemptId: attemptId,
@@ -1516,7 +1532,7 @@ async function submitExam(autoSubmit) {
     const data = await api("submitExam", payload);
     const responseBody = data.data || data;
     const submittedResult = responseBody.result || responseBody;
-    try { localStorage.removeItem(localDraftKey(examIdToSubmit, attemptId)); } catch (e) {}
+    try { localStorage.removeItem(localDraftKey(currentExamId, attemptId)); } catch (e) {}
     showCompletion(submittedResult);
 
   } catch (error) {
@@ -1525,7 +1541,6 @@ async function submitExam(autoSubmit) {
     submitting = false;
     $("submitBtn").disabled = false;
     $("submitBtn").textContent = "SUBMIT EXAMINATION";
-    updateSaveIndicator("Submission did not complete · your answers remain saved on this device");
 
     alert(
       "Submission failed: " + error.message +
