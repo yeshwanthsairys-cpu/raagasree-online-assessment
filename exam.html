@@ -1492,12 +1492,15 @@ async function submitExam(autoSubmit) {
 
   submitting = true;
   clearInterval(timerInterval);
+  clearTimeout(draftTimer);
+  saveLocalDraft();
 
-  $("submitBtn").disabled = true;
-  $("submitBtn").textContent = "SUBMITTING...";
+  const submitButton = $("submitBtn");
+  submitButton.disabled = true;
+  submitButton.textContent = "SUBMITTING YOUR ANSWERS…";
+  updateSaveIndicator("Submitting securely… please keep this page open");
 
   try {
-    await flushDraftSave();
     const payload = {
       examId: examIdToSubmit,
       attemptId: attemptId,
@@ -1513,7 +1516,7 @@ async function submitExam(autoSubmit) {
     const data = await api("submitExam", payload);
     const responseBody = data.data || data;
     const submittedResult = responseBody.result || responseBody;
-    try { localStorage.removeItem(localDraftKey(currentExamId, attemptId)); } catch (e) {}
+    try { localStorage.removeItem(localDraftKey(examIdToSubmit, attemptId)); } catch (e) {}
     showCompletion(submittedResult);
 
   } catch (error) {
@@ -1522,6 +1525,7 @@ async function submitExam(autoSubmit) {
     submitting = false;
     $("submitBtn").disabled = false;
     $("submitBtn").textContent = "SUBMIT EXAMINATION";
+    updateSaveIndicator("Submission did not complete · your answers remain saved on this device");
 
     alert(
       "Submission failed: " + error.message +
