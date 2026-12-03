@@ -195,33 +195,52 @@ h1,h2,h3,p{margin-top:0}
 .review-option.is-selected-wrong{background:#fff0f0;color:#ad3838;font-weight:800}
 .save-indicator{font-size:10px;color:#78849a;margin-top:9px;text-align:center;min-height:14px}
 .exam-card .submitted-note{font-size:11px;color:#18865c;font-weight:800;margin:0 0 12px}
+
+/* Result page: concise summary first; detailed answers only on request. */
+.result-score-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px;margin:22px auto}
+.result-score{padding:22px 16px;background:linear-gradient(145deg,#f8faff,#eef2f9)}
+.result-score strong{font-size:30px}
+.result-grade{max-width:620px;margin:0 auto 24px;padding:20px}
+.correspondent-panel{max-width:620px;margin:26px auto 18px;padding:20px 24px;min-height:170px;justify-content:flex-end;background:linear-gradient(115deg,#f4f6fb 0%,#fff8e9 100%);border:1px solid #e4d4b5;box-shadow:0 10px 28px rgba(24,39,72,.08)}
+.correspondent-photo{width:128px;height:150px;border:4px solid #fff;border-radius:14px;object-position:center top;box-shadow:0 8px 24px rgba(20,35,65,.22)}
+.correspondent-label{font-size:10px;letter-spacing:2.4px}
+.correspondent-name{font-size:21px}
+.review-toggle-wrap{text-align:center;margin:20px 0 8px}
+.review-toggle{border:1px solid #c9d3e5;background:#f4f7fc;color:#17294f;border-radius:11px;padding:14px 24px;font-weight:900;font-size:12px;letter-spacing:.3px}
+.review-toggle:hover{background:#eaf0fb}
+.review-section{margin-top:24px}
+.review-section.hidden{display:none!important}
+.print-report-title{display:none}
+@media(max-width:760px){.result-score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.correspondent-panel{justify-content:center;padding:16px}.correspondent-photo{width:105px;height:128px}}
 @media(max-width:760px){.result-score-grid{grid-template-columns:repeat(2,1fr)}.result-actions{flex-direction:column}.result-actions button{width:100%}}
 @media print{
-  @page{size:A4;margin:13mm}
-  body{background:#fff!important;color:#17233d!important;font-size:10pt}
-  .school-header,.footer,#dashboardScreen,#examScreen,.completion-banner,.completion-footer,.result-actions,.review-heading{display:none!important}
+  @page{size:A4;margin:15mm}
+  body{background:#fff!important;color:#17233d!important;font-size:10pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .school-header,.footer,#dashboardScreen,#examScreen,.completion-banner,.completion-footer,.result-actions,.review-toggle-wrap,.review-section{display:none!important}
   .main{max-width:none!important;padding:0!important;margin:0!important}
   #resultScreen{display:block!important}
   .completion-page{max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
   .completion-content{padding:0!important}
-  .completion-school{padding-bottom:10px!important;margin-bottom:12px!important}
-  .completion-school-name{font-size:20pt!important}
-  .completion-school-location{font-size:8pt!important}
-  .completion-school-tagline{font-size:8pt!important}
-  .completion-details{grid-template-columns:repeat(3,1fr)!important;gap:7px!important;margin-bottom:12px!important}
-  .detail-box{padding:9px!important;border-radius:6px!important}
-  .detail-label{font-size:7pt!important}.detail-value{font-size:9pt!important}
-  .result-score-grid{grid-template-columns:repeat(4,1fr)!important;gap:7px!important;margin:12px 0!important}
-  .result-score{padding:9px!important;border-radius:6px!important}.result-score strong{font-size:17pt!important}.result-score span{font-size:7pt!important}
-  .result-grade{padding:8px!important;margin:0 0 12px!important}.result-grade strong{font-size:13pt!important}
-  .review-list{gap:7px!important}.review-item{padding:9px!important;border-radius:6px!important}
-  .review-q{font-size:9pt!important;margin-bottom:5px!important}.review-meta,.review-answer,.review-option{font-size:8pt!important}
-  .correspondent-panel{background:#fff!important;border:0!important;border-radius:0!important;padding:0!important;margin:14px 0 0!important;justify-content:flex-end!important;gap:9px!important;break-inside:avoid}
-  .correspondent-photo{width:66px!important;height:78px!important;border:1px solid #ddd!important;border-radius:4px!important;box-shadow:none!important}
-  .correspondent-label,.correspondent-role{display:none!important}
-  .correspondent-name{font-size:10pt!important;margin:0!important;text-align:right!important}
+  .print-report-title{display:block!important;text-align:center;border-bottom:2px solid #17294f;padding:0 0 12px;margin:0 0 18px}
+  .print-report-title .school-print-name{font-family:Manrope,sans-serif;font-size:20pt;font-weight:900;letter-spacing:.7px;color:#17294f}
+  .print-report-title .school-print-location{font-size:9pt;letter-spacing:2px;color:#71809a;margin-top:3px}
+  .print-report-title .school-print-tagline{font-size:8pt;font-weight:800;letter-spacing:2px;color:#a47a35;margin-top:7px}
+  .print-report-title .report-type{font-size:12pt;font-weight:900;letter-spacing:1.5px;color:#17294f;margin-top:15px}
+  .completion-school{display:none!important}
+  .completion-details{grid-template-columns:repeat(2,1fr)!important;gap:9px!important;margin:0 0 20px!important}
+  .detail-box{padding:11px!important;border:1px solid #dfe5ef!important;border-radius:7px!important;background:#f8f9fc!important}
+  .detail-label{font-size:7pt!important}.detail-value{font-size:10pt!important}
+  .result-score-grid{grid-template-columns:repeat(2,1fr)!important;gap:12px!important;max-width:100%!important;margin:20px 0!important}
+  .result-score{padding:17px!important;border:1px solid #dce3ef!important;background:#f2f5fb!important;border-radius:9px!important}
+  .result-score strong{font-size:23pt!important}.result-score span{font-size:8pt!important}
+  .result-grade{max-width:100%!important;padding:15px!important;margin:0 0 22px!important;background:#fff8e9!important;border:1px solid #e6d1a8!important}
+  .result-grade strong{font-size:16pt!important}
+  .correspondent-panel{width:100%!important;max-width:none!important;min-height:170px!important;margin:34px 0 0 auto!important;padding:16px 22px!important;display:flex!important;justify-content:flex-end!important;gap:18px!important;background:#fff9ed!important;border:1.5px solid #d9b873!important;border-radius:12px!important;box-shadow:none!important;break-inside:avoid!important}
+  .correspondent-photo{display:block!important;width:118px!important;height:142px!important;border:4px solid #fff!important;border-radius:9px!important;box-shadow:0 3px 10px rgba(0,0,0,.15)!important}
+  .correspondent-label{display:block!important;font-size:8pt!important;color:#9a702e!important;letter-spacing:2px!important;margin-bottom:8px!important}
+  .correspondent-name{font-size:16pt!important;margin:0 0 6px!important;text-align:right!important;color:#17294f!important}
+  .correspondent-role{display:block!important;font-size:9pt!important;text-align:right!important;color:#66728a!important}
   .correspondent-panel>div{text-align:right!important}
-  .review-item{break-inside:avoid}
 }
 
 @media(max-width:760px){
@@ -380,6 +399,12 @@ h1,h2,h3,p{margin-top:0}
     </div>
 
     <div class="completion-content">
+      <div class="print-report-title">
+        <div class="school-print-name">RAAGASREE E.M HIGH SCHOOL</div>
+        <div class="school-print-location">V. KOTA</div>
+        <div class="school-print-tagline">EXCELLENCE IN EVERY STEP</div>
+        <div class="report-type">ASSESSMENT RESULT</div>
+      </div>
       <div class="completion-school">
         <div class="completion-school-name">RAAGASREE E.M HIGH SCHOOL</div>
         <div class="completion-school-location">V. KOTA</div>
@@ -398,17 +423,14 @@ h1,h2,h3,p{margin-top:0}
       <div class="result-score-grid">
         <div class="result-score"><strong id="scoreMarks">—</strong><span>MARKS OBTAINED</span></div>
         <div class="result-score"><strong id="scorePercentage">—</strong><span>PERCENTAGE</span></div>
-        <div class="result-score"><strong id="scoreCorrect">—</strong><span>CORRECT</span></div>
-        <div class="result-score"><strong id="scoreWrong">—</strong><span>WRONG</span></div>
+        <span id="scoreCorrect" class="hidden">—</span>
+        <span id="scoreWrong" class="hidden">—</span>
       </div>
       <div class="result-grade"><span class="detail-label">PERFORMANCE GRADE</span><strong id="resultGrade">—</strong><div class="review-meta" id="resultUnanswered"></div></div>
       <div class="result-actions">
         <button class="print-btn" onclick="window.print()">PRINT RESULT</button>
         <button class="back-btn" onclick="logout()">LOG OUT</button>
       </div>
-      <h2 class="review-heading">Answer Review</h2>
-      <div class="review-list" id="answerReview"></div>
-
       <div class="correspondent-panel">
         <img class="correspondent-photo"
           src="https://drive.google.com/thumbnail?id=1d2dhJccWvjMZuSaF5uEvK-dqRyPGisTx&sz=w600"
@@ -420,6 +442,14 @@ h1,h2,h3,p{margin-top:0}
           <div class="correspondent-role">Correspondent<br>Raagasree E.M High School</div>
         </div>
       </div>
+
+      <div class="review-toggle-wrap">
+        <button class="review-toggle" id="reviewToggleBtn" type="button" onclick="toggleAnswerReview()">VIEW CORRECT & WRONG ANSWERS</button>
+      </div>
+      <section class="review-section hidden" id="reviewSection">
+        <h2 class="review-heading">Answer Review</h2>
+        <div class="review-list" id="answerReview"></div>
+      </section>
 
       <div class="completion-footer">
         <p>Your examination response has been recorded. Thank you.</p>
@@ -833,15 +863,41 @@ async function flushDraftSave() {
   }
 }
 
+function unwrapResultResponse(response) {
+  let value = response;
+  for (let i = 0; i < 4; i++) {
+    if (!value || typeof value !== "object") break;
+    if (value.result && typeof value.result === "object") { value = value.result; continue; }
+    if (value.data && typeof value.data === "object") { value = value.data; continue; }
+    break;
+  }
+  return value || {};
+}
+
+async function fetchFullStudentResult(examId) {
+  const response = await api("getStudentResult", {examId});
+  const result = unwrapResultResponse(response);
+  if (!result || (!result.examId && !result.examName && result.marksObtained === undefined)) {
+    throw new Error("The server did not return the saved result details.");
+  }
+  return result;
+}
+
 async function viewResult(examId) {
+  const button = document.querySelector(`[data-exam-id="${CSS.escape(String(examId))}"]`);
+  const oldText = button ? button.textContent : "";
+  if (button) { button.disabled = true; button.textContent = "LOADING RESULT…"; }
   try {
-    const response = await api("getStudentResult", {examId});
-    const result = (response.data && response.data.result) || response.result || response.data || response;
+    const result = await fetchFullStudentResult(examId);
     currentExamId = examId;
     currentExam = {examName:result.examName || "Assessment"};
+    answers = {};
+    questions = [];
     showCompletion(result);
   } catch (error) {
-    alert("Unable to load result: " + error.message);
+    alert("Unable to load result: " + error.message + "\n\nPlease try VIEW RESULT again.");
+  } finally {
+    if (button) { button.disabled = false; button.textContent = oldText || "VIEW RESULT →"; }
   }
 }
 
@@ -961,10 +1017,18 @@ async function submitExam(autoSubmit) {
     });
 
     const data = await api("submitExam", payload);
-    const responseBody = data.data || data;
-    const submittedResult = responseBody.result || responseBody;
+    const responseBody = unwrapResultResponse(data);
     try { localStorage.removeItem(localDraftKey(currentExamId, attemptId)); } catch (e) {}
-    showCompletion(submittedResult);
+
+    // The submit endpoint returns the marks summary. Fetch the saved result separately
+    // because the backend stores the detailed correct/wrong answer review after grading.
+    let fullResult = responseBody;
+    try {
+      fullResult = await fetchFullStudentResult(examIdToSubmit);
+    } catch (reviewError) {
+      console.warn("Result summary loaded; detailed answer review will be retried when requested.", reviewError);
+    }
+    showCompletion(fullResult);
 
   } catch (error) {
     console.error("Exam Submission Error:", error);
@@ -1007,6 +1071,9 @@ function showCompletion(result) {
   $("resultUnanswered").textContent = unanswered + " unanswered question(s)";
 
   const review = Array.isArray(resultData.answerReview) ? resultData.answerReview : [];
+  $("reviewSection").classList.add("hidden");
+  $("reviewToggleBtn").textContent = "VIEW CORRECT & WRONG ANSWERS";
+  $("reviewToggleBtn").disabled = false;
   $("answerReview").innerHTML = review.length ? review.map((item,index) => {
     const selected = String(item.selectedAnswer || "").toUpperCase();
     const correctAnswer = String(item.correctAnswer || "").toUpperCase();
@@ -1033,8 +1100,40 @@ function showCompletion(result) {
   const bannerTitle = document.querySelector("#resultScreen .completion-banner h1");
   const bannerText = document.querySelector("#resultScreen .completion-banner p");
   if (bannerTitle) bannerTitle.textContent = "Assessment Result";
-  if (bannerText) bannerText.textContent = "Your result and answer review are shown below.";
+  if (bannerText) bannerText.textContent = "Your assessment result is ready.";
   showScreen("resultScreen");
+}
+
+async function toggleAnswerReview() {
+  const section = $("reviewSection");
+  const button = $("reviewToggleBtn");
+  if (!section || !button) return;
+
+  if (!section.classList.contains("hidden")) {
+    section.classList.add("hidden");
+    button.textContent = "VIEW CORRECT & WRONG ANSWERS";
+    return;
+  }
+
+  // Re-fetch if this result was returned by submitExam without the review payload.
+  if (!Array.isArray(resultData?.answerReview) || !resultData.answerReview.length) {
+    button.disabled = true;
+    button.textContent = "LOADING ANSWER REVIEW…";
+    try {
+      const full = await fetchFullStudentResult(currentExamId);
+      resultData = full;
+      // Re-render from the full server result while preserving the result screen.
+      showCompletion(full);
+    } catch (error) {
+      button.disabled = false;
+      button.textContent = "RETRY ANSWER REVIEW";
+      alert("Answer review could not be loaded: " + error.message);
+      return;
+    }
+  }
+  section.classList.remove("hidden");
+  button.textContent = "HIDE ANSWER REVIEW";
+  section.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
 function gradeFromPercentage(value) {
