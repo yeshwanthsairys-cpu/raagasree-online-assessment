@@ -1,243 +1,192 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102b50">
+  <title>Raagasree E.M High School | Student Portal</title>
 
-<title>Raagasree E.M High School | Student Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
-<link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <div class="page-shell">
 
-<div class="gold-line"></div>
+    <header class="topbar">
+      <a class="brand-mark" href="./index.html" aria-label="Raagasree home">
+        <span class="brand-letter">R</span>
+      </a>
 
-<header class="header">
-  <div class="header-inner">
-
-    <a href="./index.html" class="header-brand">
-      <span class="header-monogram">R</span>
-      <span class="header-school-name">RAAGASREE E.M HIGH SCHOOL</span>
-    </a>
-
-    <a href="admin.html" class="admin-link">Admin Login <span>→</span></a>
-
-  </div>
-</header>
-
-<main class="main-container">
-
-  <section class="portal-layout">
-
-    <!-- SCHOOL IDENTITY PANEL -->
-
-    <div class="identity-panel">
-
-      <div class="identity-top">
-
-        <div class="identity-label">
-          V. KOTA · ANDHRA PRADESH
-        </div>
-
-        <h1 class="school-title">
-          RAAGASREE
-          <span>E.M HIGH SCHOOL</span>
-        </h1>
-
-        <div class="gold-divider"></div>
-
-        <p class="tagline">
-          EXCELLENCE IN EVERY STEP
-        </p>
-
-        <p class="identity-description">
-          A tradition of learning, values and excellence.
-          Welcome to the official student assessment portal
-          of Raagasree E.M High School.
-        </p>
-
+      <div class="topbar-school">
+        <div class="topbar-name">RAAGASREE E.M HIGH SCHOOL</div>
+        <div class="topbar-location">V. KOTA · ANDHRA PRADESH</div>
       </div>
 
-      <!-- CORRESPONDENT PORTRAIT -->
-
-      <div class="portrait-section">
-
-        <div class="portrait-frame">
-
-          <img
-            src="https://drive.google.com/thumbnail?id=1d2dhJccWvjMZuSaF5uEvK-dqRyPGisTx&sz=w1000"
-            alt="Dr. V. Raghupathi, Correspondent"
-            class="portrait-image"
-          >
-
-        </div>
-
-        <div class="portrait-caption">
-
-          <div class="portrait-name">
-            Dr. V. Raghupathi
-          </div>
-
-          <div class="portrait-designation">
-            CORRESPONDENT
-          </div>
-
-        </div>
-
+      <div class="topbar-right">
+        <span class="academic-label">ACADEMIC YEAR</span>
+        <span class="academic-value">2026–27</span>
+        <a class="admin-link" href="admin.html">Admin Login <span>↗</span></a>
       </div>
+    </header>
 
-      <div class="academic-label">
-        ACADEMIC YEAR <span>2026–27</span>
-      </div>
+    <main class="main-layout">
 
-    </div>
+      <!-- SCHOOL IDENTITY PANEL -->
+      <section class="identity-panel">
 
-
-    <!-- STUDENT LOGIN PANEL -->
-
-    <div class="login-panel">
-
-      <div class="login-content">
-
-        <div class="login-heading">
-
-          <div class="login-small-title">
-            STUDENT ACCESS
+        <div class="identity-content">
+          <div class="identity-kicker">
+            <span class="kicker-line"></span>
+            WELCOME TO OUR DIGITAL CAMPUS
           </div>
 
-          <h2>Welcome Back</h2>
+          <div class="school-title">
+            <span class="title-small">THE</span>
+            <h1>RAAGASREE</h1>
+            <h2>E.M HIGH SCHOOL</h2>
+          </div>
 
-          <p>
-            Sign in using the credentials provided
-            by your school.
+          <div class="gold-rule"></div>
+
+          <p class="tagline">Excellence in Every Step</p>
+
+          <p class="identity-description">
+            A dedicated digital space for our students to access
+            their online assessments through a simple and secure
+            login experience.
           </p>
 
+          <div class="identity-bottom">
+            <div class="identity-number">01</div>
+            <div class="identity-bottom-text">
+              <span>STUDENT ACCESS PORTAL</span>
+              <span>V. KOTA, ANDHRA PRADESH</span>
+            </div>
+          </div>
         </div>
 
-
-        <form id="loginForm" autocomplete="on">
-
-          <div class="form-group">
-
-            <label for="hallTicket">
-              HALL TICKET NUMBER
-            </label>
-
-            <input
-              type="text"
-              id="hallTicket"
-              placeholder="Enter Hall Ticket Number"
-              autocomplete="username"
-              autocapitalize="characters"
-              spellcheck="false"
-              required
+        <div class="portrait-area">
+          <div class="portrait-frame">
+            <img
+              src="https://drive.google.com/thumbnail?id=1d2dhJccWvjMZuSaF5uEvK-dqRyPGisTx&sz=w1000"
+              alt="Dr. V. Raghupathi, Correspondent"
+              onerror="this.style.display='none'; this.parentElement.classList.add('photo-unavailable');"
             >
-
+            <div class="portrait-fallback">DR</div>
           </div>
 
+          <div class="portrait-caption">
+            <span class="portrait-caption-line"></span>
+            <div>
+              <div class="portrait-name">Dr. V. Raghupathi</div>
+              <div class="portrait-role">CORRESPONDENT</div>
+            </div>
+          </div>
+        </div>
 
-          <div class="form-group">
+        <div class="decorative-circle circle-one"></div>
+        <div class="decorative-circle circle-two"></div>
+        <div class="panel-index">RAAGASREE / 2026–27</div>
+      </section>
 
-            <label for="password">
-              EXAMINATION PASSWORD
-            </label>
+      <!-- LOGIN PANEL -->
+      <section class="login-panel">
+        <div class="login-content">
 
-            <div class="password-wrapper">
+          <div class="login-topline">
+            <span class="login-overline">STUDENT PORTAL</span>
+            <span class="login-dot"></span>
+          </div>
 
-              <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-              >
+          <div class="login-heading">
+            <div class="welcome-text">WELCOME BACK</div>
+            <h2>Student<br><span>Login</span></h2>
+            <p>
+              Sign in with the credentials issued by your school
+              to continue to your assessment.
+            </p>
+          </div>
 
-              <button
-                type="button"
-                id="togglePassword"
-                class="password-toggle"
-                aria-label="Show password"
-                aria-pressed="false"
-              >
-                SHOW
-              </button>
+          <form id="loginForm" novalidate>
 
+            <div class="form-group">
+              <label for="hallTicket">HALL TICKET NUMBER</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">#</span>
+                <input
+                  type="text"
+                  id="hallTicket"
+                  name="hallTicket"
+                  placeholder="Enter your hall ticket number"
+                  autocomplete="username"
+                  autocapitalize="characters"
+                  required
+                >
+              </div>
             </div>
 
+            <div class="form-group">
+              <label for="password">EXAMINATION PASSWORD</label>
+              <div class="input-wrap">
+                <span class="input-icon lock-icon" aria-hidden="true">●</span>
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                >
+                <button
+                  type="button"
+                  class="password-toggle"
+                  id="togglePassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >SHOW</button>
+              </div>
+            </div>
+
+            <div id="loginMessage" class="message" role="alert" aria-live="polite"></div>
+
+            <button type="submit" class="login-button" id="loginButton">
+              <span>CONTINUE TO PORTAL</span>
+              <span class="button-arrow">→</span>
+            </button>
+
+          </form>
+
+          <div class="login-help">
+            <span class="help-mark">i</span>
+            <p>
+              Please use the Hall Ticket Number and password
+              provided by the school. Contact the school office
+              if you need assistance.
+            </p>
           </div>
 
-
-          <button type="submit" class="login-btn">
-
-            <span class="button-text">SIGN IN TO YOUR ACCOUNT</span>
-
-            <span class="button-arrow">→</span>
-
-          </button>
-
-          <div
-            id="loginMessage"
-            class="message"
-            role="alert"
-            aria-live="polite"
-          ></div>
-
-        </form>
-
-
-        <div class="login-divider"></div>
-
-        <div class="login-help">
-
-          <strong>Need assistance?</strong>
-
-          <p>
-            Please contact the school office for
-            your Hall Ticket Number or login details.
-          </p>
+          <div class="login-footer">
+            <span>SECURE STUDENT ACCESS</span>
+            <span class="footer-separator"></span>
+            <span>RAAGASREE E.M HIGH SCHOOL</span>
+          </div>
 
         </div>
+      </section>
 
-      </div>
+    </main>
 
+    <footer class="site-footer">
+      <span>© 2026–27 RAAGASREE E.M HIGH SCHOOL</span>
+      <span>EXCELLENCE IN EVERY STEP</span>
+    </footer>
 
-      <div class="login-footer">
-        <span>RAAGASREE E.M HIGH SCHOOL</span>
-        <span>V. KOTA</span>
-      </div>
-
-    </div>
-
-  </section>
-
-</main>
-
-
-<footer class="footer">
-
-  <div class="footer-school">
-    RAAGASREE E.M HIGH SCHOOL
   </div>
 
-  <div>
-    Excellence in Every Step · V. Kota
-  </div>
-
-  <div class="copyright">
-    © 2026–27 Raagasree. All Rights Reserved.
-  </div>
-
-</footer>
-
-
-<script src="login.js"></script>
-
+  <script src="login.js"></script>
 </body>
 </html>
