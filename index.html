@@ -8,53 +8,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-
 <div class="top-strip"></div>
 
 <header>
   <div class="header-inner">
     <div class="logo">R</div>
-
     <div>
       <div class="school-name">RAAGASREE E.M HIGH SCHOOL</div>
       <div class="school-location">V. KOTA · ANDHRA PRADESH</div>
     </div>
-
-    <div class="header-tagline">
-      EXCELLENCE IN EVERY STEP
-    </div>
-
-    <a href="admin.html" class="admin-link">
-      Admin Login →
-    </a>
+    <div class="header-tagline">EXCELLENCE IN EVERY STEP</div>
+    <a href="admin.html" class="admin-link">Admin Login →</a>
   </div>
 </header>
 
 <main>
-
   <section class="hero">
     <div class="hero-content">
-      <div class="eyebrow">Digital Learning & Evaluation</div>
-
-      <h1>
-        Online <span>Assessment</span><br>
-        Portal
-      </h1>
-
+      <div class="eyebrow">Digital Learning &amp; Evaluation</div>
+      <h1>Online <span>Assessment</span><br>Portal</h1>
       <p class="hero-description">
         A secure digital examination platform designed to make
         assessments easier, smarter and more efficient for
         Raagasree students.
       </p>
-
-      <div class="academic-year">
-        ACADEMIC YEAR 2026–27
-      </div>
+      <div class="academic-year">ACADEMIC YEAR 2026–27</div>
     </div>
 
     <div class="correspondent">
@@ -68,17 +50,14 @@
   </section>
 
   <section class="content-grid">
-
     <div class="card">
       <h2 class="card-heading">Student Login</h2>
-
       <p class="card-subtitle">
         Enter your Hall Ticket Number and common
         examination password to continue.
       </p>
 
       <form id="loginForm">
-
         <div class="form-group">
           <label for="hallTicket">HALL TICKET NUMBER</label>
           <input
@@ -92,21 +71,24 @@
 
         <div class="form-group">
           <label for="password">EXAMINATION PASSWORD</label>
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter examination password"
-            autocomplete="current-password"
-            required
-          >
+          <div class="password-field">
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter examination password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" id="togglePassword" class="password-toggle"
+              aria-label="Show password" aria-pressed="false">SHOW</button>
+          </div>
         </div>
 
-        <button type="submit" class="login-btn">
+        <button type="submit" class="login-btn" id="loginButton">
           CONTINUE TO LOGIN →
         </button>
 
-        <div id="loginMessage" class="message"></div>
-
+        <div id="loginMessage" class="message" role="alert" aria-live="polite"></div>
       </form>
 
       <p class="login-note">
@@ -116,14 +98,8 @@
     </div>
 
     <div class="card info-card">
-
       <div class="info-label">Welcome to Raagasree</div>
-
-      <h2 class="info-title">
-        Learn. Attempt.<br>
-        Achieve.
-      </h2>
-
+      <h2 class="info-title">Learn. Attempt.<br>Achieve.</h2>
       <p class="info-description">
         Experience a simple and organised examination
         process through our online assessment platform.
@@ -133,10 +109,7 @@
         <div class="feature-icon">✦</div>
         <div>
           <div class="feature-title">Student Verification</div>
-          <div class="feature-text">
-            Student identity verification before entering
-            the examination.
-          </div>
+          <div class="feature-text">Student identity verification before entering the examination.</div>
         </div>
       </div>
 
@@ -144,9 +117,7 @@
         <div class="feature-icon">▤</div>
         <div>
           <div class="feature-title">Subject-wise Assessment</div>
-          <div class="feature-text">
-            Questions arranged into individual subject sections.
-          </div>
+          <div class="feature-text">Questions arranged into individual subject sections.</div>
         </div>
       </div>
 
@@ -154,10 +125,7 @@
         <div class="feature-icon">✓</div>
         <div>
           <div class="feature-title">Automatic Evaluation</div>
-          <div class="feature-text">
-            Assessment responses evaluated automatically
-            after submission.
-          </div>
+          <div class="feature-text">Assessment responses evaluated automatically after submission.</div>
         </div>
       </div>
 
@@ -165,23 +133,16 @@
         <div class="feature-icon">◷</div>
         <div>
           <div class="feature-title">Online Examination</div>
-          <div class="feature-text">
-            Complete your examination through your
-            mobile phone or computer.
-          </div>
+          <div class="feature-text">Complete your examination through your mobile phone or computer.</div>
         </div>
       </div>
-
     </div>
-
   </section>
 
   <div class="notice">
-    <strong>Important:</strong> Keep your Hall Ticket Number
-    ready. Read all examination instructions carefully
-    before starting your assessment.
+    <strong>Important:</strong> Keep your Hall Ticket Number ready.
+    Read all examination instructions carefully before starting your assessment.
   </div>
-
 </main>
 
 <footer>
@@ -191,6 +152,5 @@
 </footer>
 
 <script src="login.js"></script>
-
 </body>
 </html>
