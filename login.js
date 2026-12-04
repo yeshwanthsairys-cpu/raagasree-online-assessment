@@ -5,6 +5,29 @@ const STUDENT_DATA_KEY = "RAAGASREE_STUDENT_DATA";
 
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
+const hallTicketInput = document.getElementById("hallTicket");
+const passwordInput = document.getElementById("password");
+const loginButton = loginForm.querySelector('button[type="submit"]');
+const togglePassword = document.getElementById("togglePassword");
+
+// Show / hide password without changing the login process.
+togglePassword.addEventListener("click", function () {
+  const showPassword = passwordInput.type === "password";
+  passwordInput.type = showPassword ? "text" : "password";
+  togglePassword.textContent = showPassword ? "HIDE" : "SHOW";
+  togglePassword.setAttribute("aria-label", showPassword ? "Hide password" : "Show password");
+  togglePassword.setAttribute("aria-pressed", String(showPassword));
+});
+
+function showMessage(message, type) {
+  loginMessage.textContent = message;
+  loginMessage.className = "message show " + type;
+}
+
+function clearMessage() {
+  loginMessage.textContent = "";
+  loginMessage.className = "message";
+}
 
 async function studentApi(payload) {
   const response = await fetch(API_URL, {
@@ -18,62 +41,50 @@ async function studentApi(payload) {
   const responseText = await response.text();
 
   if (!response.ok) {
-    throw new Error(
-      "Server HTTP " + response.status + ": " + responseText
-    );
+    throw new Error("Unable to contact the login server. Please try again.");
   }
 
   let data;
-
   try {
     data = JSON.parse(responseText);
   } catch (error) {
-    throw new Error(
-      "Server returned an invalid response. Check Apps Script deployment."
-    );
+    throw new Error("The server returned an invalid response. Please contact the school office.");
   }
 
   if (!data.success) {
-    throw new Error(
-      data.message || data.error || "Login verification failed."
-    );
+    // Shows the message returned by Apps Script, including specific
+    // hall-ticket/password errors if the backend provides them.
+    throw new Error(data.message || data.error || "Login failed. Please check your details.");
   }
 
   return data;
 }
 
-loginForm.addEventListener("submit", async function(event) {
+loginForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
-  const hallTicketNumber = document
-    .getElementById("hallTicket")
-    .value.trim()
-    .toUpperCase();
+  const hallTicketNumber = hallTicketInput.value.trim().toUpperCase();
+  const password = passwordInput.value;
 
-  const password = document
-    .getElementById("password")
-    .value.trim();
+  if (!hallTicketNumber) {
+    showMessage("Please enter your Hall Ticket Number.", "error");
+    hallTicketInput.focus();
+    return;
+  }
 
-  const loginButton = loginForm.querySelector(
-    'button[type="submit"]'
-  );
-
-  if (!hallTicketNumber || !password) {
-    loginMessage.textContent =
-      "Please enter your Hall Ticket Number and password.";
-    loginMessage.className = "message error";
+  if (!password) {
+    showMessage("Please enter your examination password.", "error");
+    passwordInput.focus();
     return;
   }
 
   loginButton.disabled = true;
   loginButton.textContent = "VERIFYING...";
+  showMessage("Verifying your login details. Please wait...", "info");
 
-  loginMessage.textContent = "Verifying your details...";
-  loginMessage.className = "message";
-
+  // Clear any previous student session before attempting a new login.
   localStorage.removeItem(STUDENT_TOKEN_KEY);
   localStorage.removeItem(STUDENT_DATA_KEY);
-
   sessionStorage.removeItem(STUDENT_TOKEN_KEY);
   sessionStorage.removeItem(STUDENT_DATA_KEY);
 
@@ -84,59 +95,37 @@ loginForm.addEventListener("submit", async function(event) {
       password: password
     });
 
-    console.log("Student login response:", data);
-
     if (!data.token) {
-      throw new Error(
-        "Login response does not contain a student token."
-      );
+      throw new Error("Login response does not contain a student token.");
     }
 
     if (!data.student) {
-      throw new Error(
-        "Login response does not contain student details."
-      );
+      throw new Error("Login response does not contain student details.");
     }
 
-    localStorage.setItem(
-      STUDENT_TOKEN_KEY,
-      data.token
-    );
+    localStorage.setItem(STUDENT_TOKEN_KEY, data.token);
+    localStorage.setItem(STUDENT_DATA_KEY, JSON.stringify(data.student));
 
-    localStorage.setItem(
-      STUDENT_DATA_KEY,
-      JSON.stringify(data.student)
-    );
-
-    // Verify that the login information was saved.
-    const savedToken = localStorage.getItem(STUDENT_TOKEN_KEY);
-    const savedStudent = localStorage.getItem(STUDENT_DATA_KEY);
-
-    if (!savedToken || !savedStudent) {
-      throw new Error(
-        "Unable to save login details in this browser."
-      );
+    if (
+      !localStorage.getItem(STUDENT_TOKEN_KEY) ||
+      !localStorage.getItem(STUDENT_DATA_KEY)
+    ) {
+      throw new Error("Unable to save login details in this browser.");
     }
 
-    loginMessage.textContent =
-      "Login successful! Opening your examination dashboard...";
-
-    loginMessage.className = "message success";
-
+    showMessage("Login successful! Opening your examination dashboard...", "success");
     loginButton.textContent = "LOGIN SUCCESSFUL";
 
     window.location.href = "./exam.html";
 
   } catch (error) {
     console.error("STUDENT LOGIN ERROR:", error);
-
-    loginMessage.textContent =
-      "LOGIN ERROR: " +
-      (error.message || String(error));
-
-    loginMessage.className = "message error";
+    showMessage(error.message || "Unable to login. Please try again.", "error");
 
     loginButton.disabled = false;
     loginButton.textContent = "CONTINUE TO LOGIN →";
   }
 });
+
+hallTicketInput.addEventListener("input", clearMessage);
+passwordInput.addEventListener("input", clearMessage);
