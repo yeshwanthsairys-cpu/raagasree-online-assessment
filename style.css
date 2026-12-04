@@ -1,12 +1,15 @@
 
 :root {
   --navy: #102b50;
-  --blue: #1c4778;
-  --orange: #e99a35;
-  --light: #f5f7fb;
-  --text: #243247;
-  --muted: #718096;
+  --royal: #173e70;
+  --blue: #24558b;
+  --gold: #d6ad61;
+  --gold-light: #f0d69f;
   --white: #ffffff;
+  --background: #f3f5f8;
+  --text: #26364b;
+  --muted: #7a8798;
+  --border: #e5e9ef;
 }
 
 * {
@@ -16,64 +19,67 @@
 }
 
 body {
-  font-family: "DM Sans", sans-serif;
-  background: var(--light);
-  color: var(--text);
   min-height: 100vh;
+  font-family: "DM Sans", sans-serif;
+  background: var(--background);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
 }
 
-.top-strip {
+.gold-line {
   height: 5px;
-  background: linear-gradient(90deg, var(--navy), var(--orange));
+  background: linear-gradient(
+    90deg,
+    #102b50,
+    #d6ad61,
+    #102b50
+  );
 }
 
-header {
-  background: var(--white);
-  border-bottom: 1px solid #e8edf4;
+/* HEADER */
+
+.header {
+  background: white;
+  border-bottom: 1px solid var(--border);
 }
 
 .header-inner {
-  max-width: 1200px;
+  max-width: 1250px;
   margin: auto;
-  padding: 18px 28px;
+  min-height: 76px;
+  padding: 12px 30px;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 16px;
+  gap: 15px;
 }
 
-.logo {
-  width: 52px;
-  height: 52px;
-  border-radius: 13px;
-  background: var(--navy);
-  color: var(--white);
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+}
+
+.header-monogram {
+  width: 43px;
+  height: 43px;
   display: flex;
   align-items: center;
   justify-content: center;
+  background: var(--navy);
+  color: var(--gold-light);
   font-family: "Playfair Display", serif;
-  font-size: 32px;
+  font-size: 27px;
   font-weight: 800;
+  border-radius: 5px;
+  border: 1px solid var(--gold);
 }
 
-.school-name {
+.header-school-name {
   color: var(--navy);
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: .5px;
-}
-
-.school-location {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1.5px;
-}
-
-.header-tagline {
-  margin-left: auto;
-  color: var(--orange);
-  font-size: 11px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -81,10 +87,10 @@ header {
 .admin-link {
   text-decoration: none;
   color: var(--navy);
-  border: 1px solid #dce4ef;
-  padding: 10px 15px;
-  border-radius: 7px;
-  font-size: 13px;
+  border: 1px solid #dce3ec;
+  padding: 10px 17px;
+  border-radius: 5px;
+  font-size: 12px;
   font-weight: 700;
   transition: .2s;
 }
@@ -94,395 +100,565 @@ header {
   color: white;
 }
 
-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 35px 28px;
+.admin-link span {
+  color: var(--gold);
+  margin-left: 5px;
 }
 
-.hero {
-  min-height: 300px;
-  padding: 42px 48px;
-  border-radius: 17px;
-  background: linear-gradient(120deg, #102b50, #1d4775);
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
+/* MAIN */
+
+.main-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 38px 30px;
+}
+
+.portal-layout {
+  display: grid;
+  grid-template-columns: 1.12fr .88fr;
+  min-height: 650px;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 18px 55px rgba(16, 43, 80, .09);
+  border: 1px solid #e4e8ee;
+}
+
+/* SCHOOL IDENTITY */
+
+.identity-panel {
   position: relative;
   overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    #102b50 0%,
+    #163c69 55%,
+    #102b50 100%
+  );
+  color: white;
+  padding: 48px 48px 35px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.hero::after {
+.identity-panel::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(214, 173, 97, .13);
+  border-radius: 50%;
+  top: -230px;
+  right: -150px;
+}
+
+.identity-panel::after {
   content: "";
   position: absolute;
   width: 350px;
   height: 350px;
-  border: 1px solid rgba(255,255,255,.1);
+  border: 1px solid rgba(255,255,255,.07);
   border-radius: 50%;
-  right: 110px;
-  top: -180px;
+  bottom: -230px;
+  left: -160px;
 }
 
-.hero-content {
+.identity-top,
+.portrait-section,
+.academic-label {
   position: relative;
   z-index: 1;
-  max-width: 650px;
 }
 
-.eyebrow {
-  color: #f5bd71;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 16px;
+.identity-top {
+  width: 100%;
+  text-align: center;
 }
 
-.hero h1 {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(38px, 5vw, 58px);
-  line-height: 1.12;
-  font-weight: 800;
+.identity-label {
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
 }
 
-.hero h1 span {
-  color: #f4b45f;
-}
-
-.hero-description {
-  max-width: 550px;
+.school-title {
   margin-top: 17px;
-  color: #dce6f2;
-  font-size: 14px;
+  color: white;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 3.5vw, 47px);
+  line-height: 1.08;
+  letter-spacing: .5px;
+  font-weight: 800;
+}
+
+.school-title span {
+  display: block;
+  margin-top: 8px;
+  color: var(--gold-light);
+  font-family: "DM Sans", sans-serif;
+  font-size: 19px;
+  letter-spacing: 3px;
+  font-weight: 700;
+}
+
+.gold-divider {
+  width: 75px;
+  height: 2px;
+  margin: 20px auto 15px;
+  background: var(--gold);
+}
+
+.tagline {
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+.identity-description {
+  max-width: 400px;
+  margin: 13px auto 0;
+  color: #d2ddeb;
+  font-size: 12px;
   line-height: 1.8;
 }
 
-.academic-year {
-  display: inline-block;
-  margin-top: 23px;
-  padding: 9px 14px;
-  border: 1px solid rgba(255,255,255,.3);
+/* CORRESPONDENT PHOTO */
+
+.portrait-section {
+  width: 100%;
+  margin-top: 27px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.portrait-frame {
+  width: 225px;
+  height: 270px;
+  padding: 5px;
+  border: 1px solid var(--gold);
+  background: rgba(214, 173, 97, .13);
   border-radius: 5px;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.22);
 }
 
-.correspondent {
-  width: 185px;
-  flex-shrink: 0;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-}
-
-.correspondent img {
-  width: 145px;
-  height: 145px;
+.portrait-image {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  object-position: center top;
-  border: 4px solid rgba(255,255,255,.8);
-  border-radius: 50%;
-  background: #fff;
+  object-position: center 18%;
+  border-radius: 2px;
+  background: #e9edf2;
 }
 
-.correspondent-name {
-  margin-top: 12px;
+.portrait-caption {
+  margin-top: 14px;
+  text-align: center;
+}
+
+.portrait-name {
   color: white;
-  font-size: 14px;
-  font-weight: 800;
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 700;
 }
 
-.correspondent-title {
-  margin-top: 4px;
-  color: #f5bd71;
-  font-size: 12px;
+.portrait-designation {
+  margin-top: 5px;
+  color: var(--gold-light);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.academic-label {
+  margin-top: 25px;
+  color: #cbd7e5;
+  font-size: 10px;
+  letter-spacing: 2px;
   font-weight: 600;
 }
 
-.content-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  margin-top: 25px;
+.academic-label span {
+  color: var(--gold-light);
+  font-weight: 800;
 }
 
-.card {
-  padding: 30px;
-  border-radius: 13px;
+/* LOGIN PANEL */
+
+.login-panel {
   background: white;
-  border: 1px solid #e7ebf2;
-  box-shadow: 0 8px 25px rgba(20, 43, 75, .04);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 55px 55px 25px;
 }
 
-.card-heading {
+.login-content {
+  width: 100%;
+  max-width: 390px;
+  margin: auto;
+}
+
+.login-small-title {
+  color: #b28a45;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+
+.login-heading h2 {
+  margin-top: 12px;
   color: var(--navy);
   font-family: "Playfair Display", serif;
-  font-size: 26px;
+  font-size: 36px;
+  font-weight: 700;
 }
 
-.card-subtitle {
-  margin-top: 8px;
-  margin-bottom: 25px;
+.login-heading p {
+  margin-top: 10px;
+  margin-bottom: 34px;
   color: var(--muted);
   font-size: 13px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
+/* INPUTS */
+
 .form-group {
-  margin-bottom: 19px;
+  margin-bottom: 23px;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 8px;
-  color: #526176;
+  margin-bottom: 9px;
+  color: #4c5b70;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1.1px;
+  letter-spacing: 1.2px;
 }
 
 .form-group input {
   width: 100%;
-  height: 47px;
-  padding: 0 14px;
-  border: 1px solid #dce3ed;
-  border-radius: 7px;
+  height: 53px;
+  padding: 0 15px;
+  background: #f8f9fb;
+  border: 1px solid #dfe5ed;
+  border-radius: 5px;
   outline: none;
-  background: #fbfcfe;
   color: var(--text);
   font-family: inherit;
   font-size: 13px;
   transition: .2s;
 }
 
-.form-group input:focus {
-  border-color: #4776a9;
-  box-shadow: 0 0 0 3px rgba(71,118,169,.1);
-  background: white;
+.form-group input::placeholder {
+  color: #a2acb9;
 }
+
+.form-group input:focus {
+  background: white;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(36,85,139,.09);
+}
+
+/* PASSWORD VISIBILITY */
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 70px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--blue);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .8px;
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  color: #b28a45;
+}
+
+/* LOGIN BUTTON */
 
 .login-btn {
   width: 100%;
-  height: 48px;
-  border: none;
-  border-radius: 7px;
+  min-height: 53px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
   background: var(--navy);
   color: white;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 1.1px;
   cursor: pointer;
-  transition: .2s;
+  transition: .25s;
 }
 
-.login-btn:hover {
-  background: var(--blue);
-  transform: translateY(-1px);
+.login-btn:hover:not(:disabled) {
+  background: var(--royal);
+  box-shadow: 0 6px 18px rgba(16,43,80,.16);
 }
+
+.login-btn:disabled {
+  opacity: .7;
+  cursor: wait;
+}
+
+.button-arrow {
+  color: var(--gold-light);
+  font-size: 20px;
+}
+
+/* MESSAGES */
 
 .message {
   display: none;
-  margin-top: 14px;
-  padding: 11px 13px;
-  border-radius: 6px;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.login-note {
-  margin-top: 20px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.info-card {
-  background: #fbfcff;
-}
-
-.info-label {
-  color: var(--orange);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-
-.info-title {
-  margin-top: 10px;
-  color: var(--navy);
-  font-family: "Playfair Display", serif;
-  font-size: 30px;
-  line-height: 1.25;
-}
-
-.info-description {
-  margin-top: 10px;
-  margin-bottom: 22px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.feature {
-  display: flex;
-  gap: 13px;
-  align-items: flex-start;
-  padding: 13px 0;
-  border-top: 1px solid #e9edf4;
-}
-
-.feature-icon {
-  width: 34px;
-  height: 34px;
-  flex-shrink: 0;
-  border-radius: 8px;
-  background: #edf2f9;
-  color: var(--blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 17px;
-}
-
-.feature-title {
-  color: var(--navy);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.feature-text {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.notice {
-  margin-top: 22px;
-  padding: 16px 19px;
-  border-left: 4px solid var(--orange);
+  margin-top: 16px;
+  padding: 13px 14px;
   border-radius: 5px;
-  background: #fff8ed;
-  color: #72552e;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
 }
 
-footer {
-  padding: 25px 15px;
-  border-top: 1px solid #e7ebf2;
+.message.error {
+  display: block;
+  color: #a32d35;
+  background: #fff0f0;
+  border: 1px solid #f2cccc;
+}
+
+.message.success {
+  display: block;
+  color: #176b42;
+  background: #edf9f1;
+  border: 1px solid #c7e9d2;
+}
+
+.message:not(.error):not(.success) {
+  display: block;
+  color: var(--blue);
+  background: #f0f5fb;
+  border: 1px solid #dce7f4;
+}
+
+/* LOGIN HELP */
+
+.login-divider {
+  width: 100%;
+  height: 1px;
+  margin: 30px 0 22px;
+  background: var(--border);
+}
+
+.login-help strong {
+  color: var(--navy);
+  font-size: 12px;
+}
+
+.login-help p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.login-footer {
+  width: 100%;
+  max-width: 390px;
+  margin: 35px auto 0;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #929cab;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 23px 15px;
   background: white;
+  border-top: 1px solid var(--border);
   color: var(--muted);
   text-align: center;
   font-size: 11px;
   line-height: 1.9;
 }
 
-footer strong {
+.footer-school {
   color: var(--navy);
-  letter-spacing: .8px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
 }
 
-@media (max-width: 900px) {
-  .header-tagline {
-    display: none;
-  }
+.copyright {
+  margin-top: 3px;
+  font-size: 10px;
+}
 
-  .content-grid {
+/* TABLET */
+
+@media (max-width: 900px) {
+
+  .portal-layout {
     grid-template-columns: 1fr;
   }
 
-  .hero {
-    padding: 35px;
+  .identity-panel {
+    padding: 40px 30px;
+  }
+
+  .school-title {
+    font-size: 43px;
+  }
+
+  .portrait-section {
+    margin-top: 28px;
+  }
+
+  .login-panel {
+    padding: 45px 35px 25px;
+  }
+
+  .login-content,
+  .login-footer {
+    max-width: 470px;
   }
 }
 
-@media (max-width: 760px) {
+/* MOBILE */
+
+@media (max-width: 600px) {
+
   .header-inner {
-    padding: 13px 18px;
-    gap: 10px;
+    min-height: 66px;
+    padding: 10px 15px;
   }
 
-  .logo {
-    width: 46px;
-    height: 46px;
-    font-size: 28px;
+  .header-monogram {
+    width: 37px;
+    height: 37px;
+    font-size: 23px;
   }
 
-  .school-name {
-    font-size: 14px;
-  }
-
-  .school-location {
-    font-size: 9px;
-    letter-spacing: 1px;
+  .header-school-name {
+    font-size: 10px;
+    letter-spacing: .4px;
   }
 
   .admin-link {
-    margin-left: auto;
     padding: 9px 10px;
-    font-size: 11px;
+    font-size: 10px;
     white-space: nowrap;
   }
 
-  main {
-    padding: 20px 15px;
+  .main-container {
+    padding: 17px 12px;
   }
 
-  .hero {
-    padding: 30px 23px;
-    flex-direction: column;
-    align-items: flex-start;
+  .portal-layout {
+    border-radius: 8px;
   }
 
-  .hero h1 {
-    font-size: 39px;
+  .identity-panel {
+    padding: 34px 20px 28px;
   }
 
-  .correspondent {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: auto;
-    text-align: left;
+  .identity-label {
+    font-size: 9px;
+    letter-spacing: 2px;
   }
 
-  .correspondent img {
-    width: 65px;
-    height: 65px;
+  .school-title {
+    font-size: 36px;
   }
 
-  .correspondent-name {
-    margin-top: 0;
+  .school-title span {
+    font-size: 14px;
+    letter-spacing: 2px;
   }
 
-  .card {
-    padding: 23px 19px;
+  .identity-description {
+    font-size: 11px;
   }
 
-  .info-title {
-    font-size: 27px;
+  .portrait-frame {
+    width: 205px;
+    height: 245px;
+  }
+
+  .portrait-name {
+    font-size: 19px;
+  }
+
+  .login-panel {
+    padding: 38px 22px 22px;
+  }
+
+  .login-heading h2 {
+    font-size: 32px;
+  }
+
+  .login-heading p {
+    margin-bottom: 27px;
+  }
+
+  .login-footer {
+    margin-top: 30px;
+    font-size: 8px;
+  }
+
+  .footer {
+    font-size: 10px;
   }
 }
 
-@media (max-width: 380px) {
-  .school-name {
-    font-size: 12px;
+@media (max-width: 360px) {
+
+  .header-school-name {
+    font-size: 9px;
   }
 
   .admin-link {
-    font-size: 10px;
+    font-size: 9px;
     padding: 8px;
   }
 
-  .hero h1 {
-    font-size: 34px;
+  .school-title {
+    font-size: 31px;
   }
-}
 
+  .school-title span {
+    font-size: 12px;
+  }
+
+}
