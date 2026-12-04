@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Raagasree E.M High School | Online Assessment</title>
+
+<title>Raagasree E.M High School | Student Portal</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="style.css">
@@ -15,181 +17,225 @@
 
 <body>
 
-<div class="top-strip"></div>
+<div class="gold-line"></div>
 
-<header>
+<header class="header">
   <div class="header-inner">
-    <div class="logo">R</div>
 
-    <div>
-      <div class="school-name">RAAGASREE E.M HIGH SCHOOL</div>
-      <div class="school-location">V. KOTA · ANDHRA PRADESH</div>
-    </div>
-
-    <div class="header-tagline">
-      EXCELLENCE IN EVERY STEP
-    </div>
-
-    <a href="admin.html" class="admin-link">
-      Admin Login →
+    <a href="./index.html" class="header-brand">
+      <span class="header-monogram">R</span>
+      <span class="header-school-name">RAAGASREE E.M HIGH SCHOOL</span>
     </a>
+
+    <a href="admin.html" class="admin-link">Admin Login <span>→</span></a>
+
   </div>
 </header>
 
-<main>
+<main class="main-container">
 
-  <section class="hero">
-    <div class="hero-content">
-      <div class="eyebrow">Digital Learning & Evaluation</div>
+  <section class="portal-layout">
 
-      <h1>
-        Online <span>Assessment</span><br>
-        Portal
-      </h1>
+    <!-- SCHOOL IDENTITY PANEL -->
 
-      <p class="hero-description">
-        A secure digital examination platform designed to make
-        assessments easier, smarter and more efficient for
-        Raagasree students.
-      </p>
+    <div class="identity-panel">
 
-      <div class="academic-year">
-        ACADEMIC YEAR 2026–27
+      <div class="identity-top">
+
+        <div class="identity-label">
+          V. KOTA · ANDHRA PRADESH
+        </div>
+
+        <h1 class="school-title">
+          RAAGASREE
+          <span>E.M HIGH SCHOOL</span>
+        </h1>
+
+        <div class="gold-divider"></div>
+
+        <p class="tagline">
+          EXCELLENCE IN EVERY STEP
+        </p>
+
+        <p class="identity-description">
+          A tradition of learning, values and excellence.
+          Welcome to the official student assessment portal
+          of Raagasree E.M High School.
+        </p>
+
       </div>
-    </div>
 
-    <div class="correspondent">
-      <img
-        src="https://drive.google.com/thumbnail?id=1d2dhJccWvjMZuSaF5uEvK-dqRyPGisTx&sz=w1000"
-        alt="Dr. V. Raghupathi"
-      >
-      <div class="correspondent-name">Dr. V. Raghupathi</div>
-      <div class="correspondent-title">Correspondent</div>
-    </div>
-  </section>
+      <!-- CORRESPONDENT PORTRAIT -->
 
-  <section class="content-grid">
+      <div class="portrait-section">
 
-    <div class="card">
-      <h2 class="card-heading">Student Login</h2>
+        <div class="portrait-frame">
 
-      <p class="card-subtitle">
-        Enter your Hall Ticket Number and common
-        examination password to continue.
-      </p>
-
-      <form id="loginForm">
-
-        <div class="form-group">
-          <label for="hallTicket">HALL TICKET NUMBER</label>
-          <input
-            type="text"
-            id="hallTicket"
-            placeholder="Enter your Hall Ticket Number"
-            autocomplete="username"
-            required
+          <img
+            src="https://drive.google.com/thumbnail?id=1d2dhJccWvjMZuSaF5uEvK-dqRyPGisTx&sz=w1000"
+            alt="Dr. V. Raghupathi, Correspondent"
+            class="portrait-image"
           >
+
         </div>
 
-        <div class="form-group">
-          <label for="password">EXAMINATION PASSWORD</label>
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter examination password"
-            autocomplete="current-password"
-            required
-          >
+        <div class="portrait-caption">
+
+          <div class="portrait-name">
+            Dr. V. Raghupathi
+          </div>
+
+          <div class="portrait-designation">
+            CORRESPONDENT
+          </div>
+
         </div>
 
-        <button type="submit" class="login-btn">
-          CONTINUE TO LOGIN →
-        </button>
+      </div>
 
-        <div id="loginMessage" class="message"></div>
+      <div class="academic-label">
+        ACADEMIC YEAR <span>2026–27</span>
+      </div>
 
-      </form>
-
-      <p class="login-note">
-        Use the Hall Ticket Number issued by the school.
-        Contact the school office if you need assistance.
-      </p>
     </div>
 
-    <div class="card info-card">
 
-      <div class="info-label">Welcome to Raagasree</div>
+    <!-- STUDENT LOGIN PANEL -->
 
-      <h2 class="info-title">
-        Learn. Attempt.<br>
-        Achieve.
-      </h2>
+    <div class="login-panel">
 
-      <p class="info-description">
-        Experience a simple and organised examination
-        process through our online assessment platform.
-      </p>
+      <div class="login-content">
 
-      <div class="feature">
-        <div class="feature-icon">✦</div>
-        <div>
-          <div class="feature-title">Student Verification</div>
-          <div class="feature-text">
-            Student identity verification before entering
-            the examination.
+        <div class="login-heading">
+
+          <div class="login-small-title">
+            STUDENT ACCESS
           </div>
+
+          <h2>Welcome Back</h2>
+
+          <p>
+            Sign in using the credentials provided
+            by your school.
+          </p>
+
         </div>
+
+
+        <form id="loginForm" autocomplete="on">
+
+          <div class="form-group">
+
+            <label for="hallTicket">
+              HALL TICKET NUMBER
+            </label>
+
+            <input
+              type="text"
+              id="hallTicket"
+              placeholder="Enter Hall Ticket Number"
+              autocomplete="username"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+            >
+
+          </div>
+
+
+          <div class="form-group">
+
+            <label for="password">
+              EXAMINATION PASSWORD
+            </label>
+
+            <div class="password-wrapper">
+
+              <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+
+              <button
+                type="button"
+                id="togglePassword"
+                class="password-toggle"
+                aria-label="Show password"
+                aria-pressed="false"
+              >
+                SHOW
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <button type="submit" class="login-btn">
+
+            <span class="button-text">SIGN IN TO YOUR ACCOUNT</span>
+
+            <span class="button-arrow">→</span>
+
+          </button>
+
+          <div
+            id="loginMessage"
+            class="message"
+            role="alert"
+            aria-live="polite"
+          ></div>
+
+        </form>
+
+
+        <div class="login-divider"></div>
+
+        <div class="login-help">
+
+          <strong>Need assistance?</strong>
+
+          <p>
+            Please contact the school office for
+            your Hall Ticket Number or login details.
+          </p>
+
+        </div>
+
       </div>
 
-      <div class="feature">
-        <div class="feature-icon">▤</div>
-        <div>
-          <div class="feature-title">Subject-wise Assessment</div>
-          <div class="feature-text">
-            Questions arranged into individual subject sections.
-          </div>
-        </div>
-      </div>
 
-      <div class="feature">
-        <div class="feature-icon">✓</div>
-        <div>
-          <div class="feature-title">Automatic Evaluation</div>
-          <div class="feature-text">
-            Assessment responses evaluated automatically
-            after submission.
-          </div>
-        </div>
-      </div>
-
-      <div class="feature">
-        <div class="feature-icon">◷</div>
-        <div>
-          <div class="feature-title">Online Examination</div>
-          <div class="feature-text">
-            Complete your examination through your
-            mobile phone or computer.
-          </div>
-        </div>
+      <div class="login-footer">
+        <span>RAAGASREE E.M HIGH SCHOOL</span>
+        <span>V. KOTA</span>
       </div>
 
     </div>
 
   </section>
-
-  <div class="notice">
-    <strong>Important:</strong> Keep your Hall Ticket Number
-    ready. Read all examination instructions carefully
-    before starting your assessment.
-  </div>
 
 </main>
 
-<footer>
-  <strong>RAAGASREE E.M HIGH SCHOOL</strong><br>
-  Excellence in Every Step · V. Kota<br>
-  © 2026–27 Raagasree. All Rights Reserved.
+
+<footer class="footer">
+
+  <div class="footer-school">
+    RAAGASREE E.M HIGH SCHOOL
+  </div>
+
+  <div>
+    Excellence in Every Step · V. Kota
+  </div>
+
+  <div class="copyright">
+    © 2026–27 Raagasree. All Rights Reserved.
+  </div>
+
 </footer>
+
 
 <script src="login.js"></script>
 
