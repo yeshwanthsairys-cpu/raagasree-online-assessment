@@ -91,7 +91,10 @@ h1,h2,h3,p{margin-top:0}
 .exam-details strong{display:block;color:var(--text);font-size:16px;margin-top:4px}
 .primary-btn{border:0;background:linear-gradient(110deg,#d2a04c,#edc77f);color:#172442;padding:13px 20px;border-radius:10px;font-weight:800;font-size:13px;width:100%;box-shadow:0 5px 15px rgba(194,145,62,.2)}
 .primary-btn:hover{filter:brightness(1.04)}
-.primary-btn:disabled{opacity:.6;cursor:not-allowed}
+.primary-btn:disabled{opacity:.78;cursor:wait}
+.primary-btn.is-loading{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;filter:saturate(.88)}
+.primary-btn.is-loading:before{content:"";width:14px;height:14px;flex:0 0 14px;border:2px solid rgba(23,36,66,.28);border-top-color:#172442;border-radius:50%;animation:assessmentSpin .7s linear infinite}
+@keyframes assessmentSpin{to{transform:rotate(360deg)}}
 .empty-state{background:white;border:1px dashed #d8deea;border-radius:18px;padding:55px 20px;text-align:center;color:var(--muted)}
 .empty-icon{font-size:35px;margin-bottom:12px}
 .empty-state h3{color:var(--navy);font-family:Manrope,sans-serif;margin-bottom:8px}
@@ -1178,7 +1181,8 @@ async function loadAssessments() {
             <button class="primary-btn"
               ${id ? "" : "disabled"}
               data-exam-id="${escapeHTML(id)}"
-              onclick="${submitted ? 'viewResult(this.dataset.examId)' : 'startExam(this.dataset.examId)'}">
+              data-action-type="${submitted ? "result" : "start"}"
+              onclick="${submitted ? 'viewResult(this.dataset.examId, this)' : 'startExam(this.dataset.examId, this)'}">
               ${!id ? "EXAM ID UNAVAILABLE" : (submitted ? "VIEW RESULT →" : "START / RESUME EXAMINATION →")}
             </button>
           </div>
@@ -1193,7 +1197,35 @@ async function loadAssessments() {
   }
 }
 
-async function startExam(examId) {
+function setAssessmentButtonLoading(button, message) {
+  const cardButtons = Array.from(document.querySelectorAll(".exam-card button"));
+  cardButtons.forEach(item => {
+    item.disabled = true;
+    item.setAttribute("aria-disabled", "true");
+  });
+
+  if (button) {
+    button.classList.add("is-loading");
+    button.setAttribute("aria-busy", "true");
+    button.textContent = message;
+  }
+
+  return () => {
+    cardButtons.forEach(item => {
+      item.disabled = false;
+      item.removeAttribute("aria-disabled");
+    });
+    if (button) {
+      button.classList.remove("is-loading");
+      button.removeAttribute("aria-busy");
+      // Restore the original action label without rebuilding the assessment card.
+      const isResult = button.dataset.actionType === "result";
+      button.textContent = isResult ? "VIEW RESULT →" : "START / RESUME EXAMINATION →";
+    }
+  };
+}
+
+async function startExam(examId, button) {
   examId = String(examId || "").trim();
 
   if (!examId) {
@@ -1203,8 +1235,7 @@ async function startExam(examId) {
 
   if (!confirm("Are you ready to start this examination?")) return;
 
-  const buttons = document.querySelectorAll(".exam-card button");
-  buttons.forEach(button => button.disabled = true);
+  const restoreButtons = setAssessmentButtonLoading(button, "OPENING EXAMINATION...");
 
   try {
     const data = await api("startExam", {examId});
@@ -1256,8 +1287,8 @@ async function startExam(examId) {
     updateSaveIndicator("Answers restored. Auto-save is on.");
 
   } catch (error) {
-    alert(error.message);
-    buttons.forEach(button => button.disabled = false);
+    restoreButtons();
+    alert(error.message || "Unable to open this examination. Please try again.");
   }
 }
 
@@ -1383,7 +1414,15 @@ async function flushDraftSave() {
   }
 }
 
-async function viewResult(examId) {
+async function viewResult(examId, button) {
+  examId = String(examId || "").trim();
+  if (!examId) {
+    alert("Assessment ID is missing. Please contact the administrator.");
+    return;
+  }
+
+  const restoreButtons = setAssessmentButtonLoading(button, "LOADING RESULTS...");
+
   try {
     const response = await api("getStudentResult", {examId});
     const result = (response.data && response.data.result) || response.result || response.data || response;
@@ -1391,6 +1430,7 @@ async function viewResult(examId) {
     currentExam = {examName:result.examName || "Assessment"};
     showCompletion(result);
   } catch (error) {
+    restoreButtons();
     alert("Unable to load result: " + error.message);
   }
 }
